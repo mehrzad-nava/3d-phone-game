@@ -6,6 +6,7 @@ body{
     box-sizing: border-box;
     overflow: hidden;
     background: rgb(160, 215, 255);
+    font-family: 'Roboto', sans-serif;
 }
 
 *{
@@ -90,10 +91,10 @@ body{
     height: fit-content;
     white-space: nowrap;
     overflow: hidden;
-    margin-top: 70px;
+    padding-top: 90px;
     text-align: center;
     text-shadow: 0 0 4px #000;
-    transition: 0.4s;
+    transition:font-size 0.5s , padding-top 0.5s;
 }
 
 .clockLockScreen.active{
@@ -101,7 +102,7 @@ body{
     height: 100%;
     font-size: 90px;
     margin-top: 0;
-    line-height: 835px;
+    padding-top: 350px;
     backdrop-filter: blur(10px) saturate(2);
 }
 
@@ -124,12 +125,13 @@ body{
     box-shadow: inset 0 0 5px #ccc;
     display: flex;
     flex-flow: row wrap;
+    justify-content: center;
     align-content: flex-end;
     display: none;  
 }
 
 .homePageBottom{
-    width: 100%;
+    width: 95%;
     height: 80px;
     display: flex;
     justify-content: space-between;
@@ -151,4 +153,170 @@ body{
     height: 5px;
     border-radius: 50px;
     background: rgba(220, 220, 220, 0.7);
+    cursor: pointer;
 }
+
+/* ---------- Nav Menu ---------- */
+
+.navMenuTop{
+    width: 100%;
+    height: 835px;
+    position: absolute;
+    top: -805px;
+    /* top: 0; */
+    left: 0;
+    transition: 0.5s;
+    display: flex;
+    justify-content: center;
+    flex-flow: row wrap-reverse;
+    align-content: flex-end;
+    padding-top: 5px;
+}
+
+.navMenuTop.active{
+    flex-flow: row wrap;
+    align-content:flex-start;
+    backdrop-filter: blur(15px);
+}
+
+.navMenuTop .topNav{
+    /* border: 1px solid red; */
+    width: 95%;
+    height: 25px;
+    display: flex;
+    cursor: grab;
+    justify-content: end;
+    align-items: center;
+    color: #fff;
+
+}
+
+.navMenuTop .topNav .navTopItems{
+ width: 30px;
+ height: 100%;
+}
+
+.navMenuTop .topNav .clock{
+    font-size: 20px;
+    margin-right: auto;
+}
+
+.navMenuTop .topNav .wifi{
+    background: url(../img/appIcons/wifi.png) no-repeat 50% / 20px;
+}
+
+.navMenuTop .topNav .Antenna{
+    background: url(../img/appIcons/signal.png) no-repeat 50% / 20px;
+}
+
+.navMenuTop .topNav .Charging{
+    width: 45px;
+    height: 20px;
+    color: #000;
+    font-weight: bold;
+    background-color: #bbb;
+    border-radius: 50px;
+    text-align: center;
+    line-height: 20px;
+    font-size: 13px;
+    position: relative;
+    overflow: hidden;
+}
+
+.navMenuTop .topNav .Charging::before{
+    content: '';
+    position: absolute;
+    width: 63%;
+    background-color: #fff;
+    height: 100%;
+    left: 0;
+}
+
+.navMenuTop .topNav .Charging > span{
+    position: relative;
+    z-index: 2;
+}
+
+.navMenuTop .BottomNav{
+    width: 95%;
+    height: calc(100% - 50px);
+    visibility: hidden;
+    opacity: 0;
+    transition: 0.7s;
+    display: flex;
+    justify-content: space-between;
+    flex-flow: row wrap;
+    align-content: flex-start;
+    gap: 10px;
+    margin-top: 10px;
+    padding-top: 10px;
+}
+
+.navMenuTop.active .BottomNav{
+    visibility: visible;
+    opacity: 1;
+}
+
+.navMenuTop.active .BottomNav > li{
+    min-height: 70px;
+    background-color: rgba(3, 3, 3, 0.2);
+    border-radius: 50px;
+}
+
+.navMenuTop .BottomNav .topNI{
+    width: 45%;
+    display: flex;
+    align-items: center;
+    padding: 0 5px;
+    text-indent: 8px;
+    color: #fff;
+}
+
+
+
+.navMenuTop .BottomNav .containerItems{
+    width: 100%;
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 5px;
+}
+
+.navMenuTop .BottomNav .containerRange{
+    width: 100%;
+    height: 200px;
+    
+}
+
+/* ---------- Nav Menu Items Icone---------- */
+
+.navbarItems{
+    width: 55px;
+    height: 55px;
+    background-color: #fff;
+    border-radius: 50px;
+    cursor: pointer;
+}
+
+.navbarItems.wifi{
+    background: url(../img/appIcons/wifi2.png) rgba(5, 5, 5, 0.2) no-repeat 50% / 30px;
+}
+.navbarItems.Bluetooth{
+    background: url(../img/appIcons/bluetooth.png) rgba(5, 5, 5, 0.2) no-repeat 50% / 30px;
+}
+.navbarItems.screenShot{
+    background: url(../img/appIcons/screenshot.png) rgba(5, 5, 5, 0.2) no-repeat 50% / 30px;
+}
+.navbarItems.mobileNet{
+    background: url(../img/appIcons/transfer.png) rgba(5, 5, 5, 0.2) no-repeat 50% / 30px;
+}
+.navbarItems.flashlight{
+    background: url(../img/appIcons/flashlight2.png) rgba(5, 5, 5, 0.2) no-repeat 50% / 30px;
+}
+.navbarItems.airplaneMode{
+    background: url(../img/appIcons/plane.png) rgba(5, 5, 5, 0.2) no-repeat 50% / 30px;
+}
+
+
+
