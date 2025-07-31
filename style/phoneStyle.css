@@ -52,6 +52,10 @@ body{
     border-radius: 50px;
 }
 
+.appIcone.fingerprint.onclick{
+  background-image: url(../img/appIcons/fingerprintGif.gif);  
+}
+
 .appIcone.fingerprint:hover{
     transform: scale(0.9);
 }
@@ -240,9 +244,9 @@ body{
 .navMenuTop .BottomNav{
     width: 95%;
     height: calc(100% - 50px);
-    visibility: hidden;
+    /* visibility: hidden; */
     opacity: 0;
-    transition: 0.7s;
+    transition: 1s;
     display: flex;
     justify-content: space-between;
     flex-flow: row wrap;
@@ -253,7 +257,7 @@ body{
 }
 
 .navMenuTop.active .BottomNav{
-    visibility: visible;
+    /* visibility: visible;  */
     opacity: 1;
 }
 

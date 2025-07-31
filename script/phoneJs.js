@@ -108,7 +108,7 @@ clockLockScreen.addEventListener('click' , () => {
 // fingerprint funcion
 
 fingerprintLockScreen.addEventListener('click' , () =>{
-    fingerprintLockScreen.style.backgroundImage = 'url(../img/appIcons/fingerprintGif.gif)';
+    fingerprintLockScreen.classList.add('onclick')
     setTimeout(() => {
         DisplayElemnt(lockScreen , 'none')
         DisplayElemnt(homePage , 'flex')
