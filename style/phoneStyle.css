@@ -17,15 +17,94 @@ body{
 }
 
 .phoneFront{
+    width: 100%;
+    height: 100%;
+    background-color: #232323;
+    /* border: 4px solid #000; */
+    overflow: hidden;
+    user-select: none;
+    margin: auto;
+    border-radius: 10px;
+    /* filter: brightness(20%); */
+}
+
+.phoneLeftSide , .phoneRightSide{
+    height: 100%;
+    width: 35px;
+    background-color: #232323;
+    background: url(../img/Screenshot_20250802_162933_Gallery.jpg) no-repeat 50% / 110% 110%;
+}
+
+.phoneBackSide{
+    width: 100%;
+    height: 100%;
+    background: url(../img/backside.jpg) no-repeat 50% / cover;
+    border-radius: 10px;
+}
+
+.phoneTopSide , .phoneBottomSide{
+    width: 100%;
+    height: 35px;
+    background-color: #7d7483;
+}   
+
+.rotatRemoveBtn{
+    position: fixed;
+    top: 50px;
+    left: -200px;
+    background-color: #222;
+    width: 130px;
+    height: 40px;
+    border-radius: 10px;
+    color: #fff;
+    font-weight: bold;
+    line-height: 40px;
+    cursor: pointer;
+    text-align: center;
+    box-shadow: 0 0 5px #444;
+    transition: 0.8s;
+}
+
+/* ---------- 3D style ---------- */
+
+
+.stage3DPhone{
+    margin:30px auto;
+    height: 900px;
+    width: 400px;
+}
+
+.allSideOfPhone{
     width: 395px;
     height: 835px;
-    background-color: #232323;
-    margin:30px auto;
-    border-radius: 20px;
-    border: 4px solid #000;
-    overflow: hidden;
     position: relative;
-    user-select: none;
+	transform-style:preserve-3d;
+    border-radius: 20px;
+}
+
+.allSideOfPhone > div{
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.allSideOfPhone > .phoneFront{
+    transform: rotateY(0) translateZ(17.5px);
+}
+.allSideOfPhone > .phoneBackSide{
+    transform: rotateY(180deg) translateZ(17.5px);
+}
+.allSideOfPhone > .phoneLeftSide{
+    transform: rotateY(-90deg) translateZ(17.5px);
+}
+.allSideOfPhone > .phoneRightSide{
+    transform: rotateY(90deg) translateZ(377.5px);
+}
+.allSideOfPhone > .phoneTopSide{
+    transform: rotateX(90deg) translateZ(17.5px);
+}
+.allSideOfPhone > .phoneBottomSide{
+    transform: rotateX(-90deg) translateZ(817.5px);
 }
 
 /* ---------- App Icon ---------- */
@@ -276,8 +355,6 @@ body{
     color: #fff;
 }
 
-
-
 .navMenuTop .BottomNav .containerItems{
     width: 100%;
     display: flex;
@@ -290,8 +367,36 @@ body{
 .navMenuTop .BottomNav .containerRange{
     width: 100%;
     height: 200px;
-    
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    align-content: center;
+    gap: 10px;
 }
+
+.navMenuTop .BottomNav .containerRange .rangeNav{
+    height: 55px;
+    width:75%;
+    background-color: #333;
+    border-radius: 50px;
+    position: relative;
+    overflow: hidden;
+    cursor: grab;
+}
+
+.navMenuTop .BottomNav .containerRange .rangeNav .Percentage{
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 90%;
+    background-color: #fff;
+}
+
+.navMenuTop .BottomNav .containerRange .audioRange .Percentage{
+    width: 70%;
+}
+
 
 /* ---------- Nav Menu Items Icone---------- */
 
@@ -321,6 +426,10 @@ body{
 .navbarItems.airplaneMode{
     background: url(../img/appIcons/plane.png) rgba(5, 5, 5, 0.2) no-repeat 50% / 30px;
 }
-
-
+.navbarItems.darckModeNavBtn{
+    background: url(../img/appIcons/moon.png) rgba(5, 5, 5, 0.2) no-repeat 50% / 30px;
+}
+.navbarItems.silentNavBtn{
+    background: url(../img/appIcons/silent.png) rgba(5, 5, 5, 0.2) no-repeat 50% / 25px;
+}
 

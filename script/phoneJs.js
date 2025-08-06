@@ -1,3 +1,7 @@
+const phoneFront = document.querySelector('.phoneFront');
+
+const allSideOfPhone = document.querySelector('.allSideOfPhone');
+
 const lockScreen = document.querySelector('.lockScreen');
 const clockLockScreen = document.querySelector('.lockScreen .clockLockScreen');
 const fingerprintLockScreen = document.querySelector('.lockScreen .lockScreenBottom .fingerprint');
@@ -6,6 +10,10 @@ const homePage = document.querySelector('.homePage');
 const navMenuTop = document.querySelector('.navMenuTop');
 const topNav = document.querySelector('.navMenuTop .topNav');
 const topNavClockItem = document.querySelector('.navMenuTop .topNav .clock');
+const rangeNav = document.querySelectorAll('.navMenuTop .BottomNav .containerRange .rangeNav');
+const rangeNavPercentage = document.querySelectorAll('.navMenuTop .BottomNav .containerRange .rangeNav .Percentage');
+
+const rotatRemoveBtn = document.querySelector('.rotatRemoveBtn');
 
 
 // top nav bar in phone
@@ -66,8 +74,62 @@ navMenuTop.addEventListener('mousemove' , (e) => {
 
 })
 
-// display change
+// nav range settings
 
+let rangChange = false;
+let rangePageX = 0 ;
+let clickRange;
+let PercentageWidth
+let rangePercentage;
+
+moveChangeFunction = (number) =>{
+    PercentageWidth = Math.round((rangeNavPercentage[number].offsetWidth / rangeNav[number].offsetWidth) * 100);
+    rangeNav[number].addEventListener('mousemove' , (e)=>{
+        if(rangChange == true){            
+            rangePageX = e.clientX - clickRange
+            rangePercentage = PercentageWidth + (rangePageX * 0.35)
+            rangeNavPercentage[number].style.width = rangePercentage + '%';
+            isDragging = false
+        }
+    })      
+}
+
+moveChangeFunction(0)
+moveChangeFunction(1)
+
+rangeNav[0].addEventListener('mousemove' , (e)=>{
+    if(rangChange == true){            
+        if(rangePercentage < 100 && rangePercentage > 0){
+            phoneFront.style.filter = `brightness(${rangeNavPercentage[0].style.width})`
+            if(rangePercentage < 40){
+                phoneFront.style.filter = `brightness(40%)`
+            }
+            else if(rangePercentage > 70){
+               phoneFront.style.filter = `brightness(100%)` 
+            }
+        }
+        
+    }
+})
+
+rangeMouseUp = () =>{
+    rangChange = false; 
+    isDragging = true
+    document.removeEventListener('mouseup' , rangeMouseUp)    
+}
+
+rangeNav.forEach((e) => {
+    e.addEventListener('mousedown' , (e)=>{
+        rangChange = true;
+        clickRange = e.clientX;
+        isDragging = false
+        document.addEventListener('mouseup' , rangeMouseUp)    
+    })
+    
+
+})
+
+// display change
 
 DisplayElemnt = (elemtName , display) => {
     elemtName.style.display = display;
@@ -115,9 +177,52 @@ fingerprintLockScreen.addEventListener('click' , () =>{
     } , 1000)
 })
 
+// 3D rotat
 
+let musePageY ;
+let musePageX ;
+let sensitviti = 0.01;
+let mousedown = false ;
+let rotatY = 0;
+let rotatX = 0;
 
+document.addEventListener('mousedown' , (e) => {
+    if(!e.target.closest('.allSideOfPhone')){
+        mousedown = true;
+        musePageY = e.clientY;
+        musePageX = e.clientX;
+    }
+})
 
+document.addEventListener('mouseup' , (e) => {
+        mousedown = false;
+})
 
+document.addEventListener('mousemove' , (e) => {
+        if(mousedown == true){
+            setTimeout(()=>{
+               rotatRemoveBtn.style.left = '100px' 
+            } , 2000)
+            
+            deltaX = e.clientX - musePageX ;
+            deltaY = e.clientY - musePageY ;
 
+            rotatY += deltaX * sensitviti ;
+            rotatX -= deltaY * sensitviti ;
 
+            allSideOfPhone.style.transform = `rotateY(${rotatY}deg) rotateX(${rotatX}deg)`
+        }
+})
+
+rotatRemoveBtn.addEventListener('click' , () => {
+    rotatY = 0;
+    rotatX = 0 ;
+    allSideOfPhone.style.transition = '0.8s';
+    allSideOfPhone.style.transform = `rotateY(${rotatY}deg) rotateX(${rotatX}deg)`
+    setTimeout(()=> {
+    allSideOfPhone.style.transition = 'none';
+    } , 800)
+    setTimeout(()=> {
+        rotatRemoveBtn.style.left = '-200px' 
+    },1000)
+})
