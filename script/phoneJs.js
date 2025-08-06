@@ -1,3 +1,7 @@
+const allSideRoom = document.querySelector('.allSideRoom');
+const stage3DPhone = document.querySelector('.stage3DPhone');
+
+
 const phoneFront = document.querySelector('.phoneFront');
 
 const allSideOfPhone = document.querySelector('.allSideOfPhone');
@@ -215,6 +219,7 @@ document.addEventListener('mousemove' , (e) => {
 })
 
 rotatRemoveBtn.addEventListener('click' , () => {
+    console.log('1')
     rotatY = 0;
     rotatX = 0 ;
     allSideOfPhone.style.transition = '0.8s';
@@ -226,3 +231,33 @@ rotatRemoveBtn.addEventListener('click' , () => {
         rotatRemoveBtn.style.left = '-200px' 
     },1000)
 })
+
+// camera move with W key
+
+let isWPressed = false;
+
+document.addEventListener('keydown' , (e)=>{
+    if((e.key === 'w' || e.key === 'W') && !isWPressed){
+        isWPressed = true;
+        allSideRoom.style.animation = 'moveRoom  3s linear forwards'
+        stage3DPhone.style.animation = 'phoneMove 3s linear forwards'
+    }
+})
+
+let phoneInTabl = true;
+
+stage3DPhone.onclick = () => {
+    if(phoneInTabl == true){
+        stage3DPhone.style.animation = 'none';
+        stage3DPhone.classList.add('active');
+        phoneInTabl = false;
+    }
+}
+
+
+
+
+
+
+
+

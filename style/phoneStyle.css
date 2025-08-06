@@ -64,6 +64,7 @@ body{
     text-align: center;
     box-shadow: 0 0 5px #444;
     transition: 0.8s;
+    z-index: 20;
 }
 
 /* ---------- 3D style Room---------- */
@@ -82,6 +83,16 @@ body{
     transform-style: preserve-3d;
     transform: translateZ(400px);
     position: relative;
+    /* animation:moveRoom  3s linear forwards; */
+}
+
+@keyframes moveRoom {
+    0%{
+        transform: translateZ(400px);
+    }
+    100%{
+        transform: translateZ(500px);
+    }
 }
 
 .allSideRoom > div{
@@ -105,7 +116,10 @@ body{
     transform:rotateY(180deg) translateZ(100px);
     background: url(../img/saqf.jpg);
     background-size: 40px;
-
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    border: 1px solid transparent;
 }
 .allSideRoom > .wallRight{
     transform:rotateY(-90deg) translateZ(100px);
@@ -124,6 +138,14 @@ body{
 
 }
 
+.table{
+    margin-bottom: -45px;
+    width: 200px;
+    height: 170px;
+    background-color: red;
+    background: url(../img/tabl.png) no-repeat 50% / 100% 100%;
+}
+
 
 /* ---------- 3D style Phone ---------- */
 
@@ -134,10 +156,30 @@ body{
     width: 400px;
     position: absolute;
     z-index: 10;
-    top: 0;
-    left: 50%;
-    transform: scale(1) translateX(-50%);
+    top: -115px;
+    left: 900px;
+    transform: scale(.09) rotateX(70deg);
+}
 
+.stage3DPhone.active{
+    animation: none ;
+    transform: scale(1) rotateX(0);
+    left: 0;
+    top: 0;
+    width: 100vw;
+}
+
+@keyframes phoneMove {
+    0%{
+        left: 900px;
+        top: -115px;
+        transform: scale(.09) rotateX(70deg);
+    }
+    100%{
+        left: 1000px;
+        top: -59px;
+        transform: scale(0.17) rotateX(70deg);
+    }
 }
 
 .allSideOfPhone{
@@ -146,6 +188,7 @@ body{
     position: relative;
 	transform-style:preserve-3d;
     border-radius: 20px;
+    margin: auto;
     /* z-index: 100; */
 }
 
