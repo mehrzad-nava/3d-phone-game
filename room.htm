@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        
+        body{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            overflow: hidden;
+            background: rgb(160, 215, 255);
+            font-family: 'Roboto', sans-serif;
+        }
+
+        *{
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            text-decoration: none;
+        }
+
+        .stage3Droom{
+            width: 800px;
+            height: 200px;
+	        margin:200px auto;
+            perspective: 500px;
+        }
+
+        .allSideRoom{
+            width: 200px;
+            height: 200px;
+            margin: auto;
+            transform-style: preserve-3d;
+            transform: translateZ(400px);
+        }
+
+
+
+    </style>
+</head>
+<body>
+    <div class="stage3D">
+        <div class="allSideRoom">
+            <div class="wallOne"></div>
+            <div class="wallLefr"></div>
+            <div class="wallBack"></div>
+            <div class="wallRight"></div>
+            <div class="wallTop"></div>
+            <div class="wallBottom"></div>
+        </div>
+    </div>
+</body>
+</html>

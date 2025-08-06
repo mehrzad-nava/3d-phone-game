@@ -14,6 +14,7 @@ body{
     padding: 0;
     list-style: none;
     text-decoration: none;
+    user-select: none;
 }
 
 .phoneFront{
@@ -65,13 +66,78 @@ body{
     transition: 0.8s;
 }
 
-/* ---------- 3D style ---------- */
+/* ---------- 3D style Room---------- */
+
+.stage3Droom{
+    width: 800px;
+    height: 200px;
+    margin:200px auto;
+    perspective: 500px;
+}
+
+.allSideRoom{
+    width: 200px;
+    height: 200px;
+    margin: auto;
+    transform-style: preserve-3d;
+    transform: translateZ(400px);
+    position: relative;
+}
+
+.allSideRoom > div{
+    width: 100%;
+    height: 100%;
+    background-color: red;
+    position: absolute;
+}
+
+.allSideRoom > .wallOne{
+    transform:rotateY(0) translateZ(100px);
+    background: url(../img/saqf.jpg);
+    background-size: 40px;
+}
+.allSideRoom > .wallLefr{
+    transform:rotateY(90deg) translateZ(100px);
+    background: url(../img/saqf.jpg);
+    background-size: 40px;
+}
+.allSideRoom > .wallBack{
+    transform:rotateY(180deg) translateZ(100px);
+    background: url(../img/saqf.jpg);
+    background-size: 40px;
+
+}
+.allSideRoom > .wallRight{
+    transform:rotateY(-90deg) translateZ(100px);
+    background: url(../img/saqf.jpg);
+    background-size: 40px;
+
+}
+.allSideRoom > .wallTop{
+    transform:rotateX(90deg) translateZ(100px);
+    background: url(../img/wall.jpg);
+}
+.allSideRoom > .wallBottom{
+    transform:rotateX(-90deg) translateZ(100px);
+    background: url(../img/zamin.jpg);
+    background-size: 10px;
+
+}
+
+
+/* ---------- 3D style Phone ---------- */
 
 
 .stage3DPhone{
     margin:30px auto;
     height: 900px;
     width: 400px;
+    position: absolute;
+    z-index: 10;
+    top: 0;
+    left: 50%;
+    transform: scale(1) translateX(-50%);
+
 }
 
 .allSideOfPhone{
@@ -80,6 +146,7 @@ body{
     position: relative;
 	transform-style:preserve-3d;
     border-radius: 20px;
+    /* z-index: 100; */
 }
 
 .allSideOfPhone > div{
