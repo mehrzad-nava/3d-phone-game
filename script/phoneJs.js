@@ -193,15 +193,11 @@ let phoneInTabl = true;
 
 document.addEventListener("mousedown", (e) => {
   if (!e.target.closest(".allSideOfPhone")) {
-    if(phoneInTabl == false){
-        mousedown = true;
-    }
+    mousedown = true;
     musePageY = e.clientY;
     musePageX = e.clientX;
   }
 });
-
-console.log(phoneInTabl)
 
 document.addEventListener("mouseup", (e) => {
   mousedown = false;
@@ -244,18 +240,5 @@ let isWPressed = false;
 document.addEventListener("keydown", (e) => {
   if ((e.key === "w" || e.key === "W") && !isWPressed) {
     isWPressed = true;
-    allSideRoom.style.animation = "moveRoom  3s forwards";
-    stage3DPhone.style.animation = "phoneMove 3s forwards";
-    containerMain.style.animation = "tableMove 3s forwards";
   }
 });
-
-
-
-stage3DPhone.onclick = () => {
-  if (phoneInTabl == true) {
-    stage3DPhone.style.animation = "none";
-    stage3DPhone.classList.add("active");
-    phoneInTabl = false;
-  }
-};

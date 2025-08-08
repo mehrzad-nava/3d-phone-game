@@ -17,41 +17,6 @@ body {
   user-select: none;
 }
 
-.phoneFront {
-  width: 100%;
-  height: 100%;
-  background-color: #232323;
-  /* border: 4px solid #000; */
-  overflow: hidden;
-  user-select: none;
-  margin: auto;
-  border-radius: 10px;
-  /* filter: brightness(20%); */
-}
-
-.phoneLeftSide,
-.phoneRightSide {
-  height: 100%;
-  width: 35px;
-  background-color: #232323;
-  background: url(../img/Screenshot_20250802_162933_Gallery.jpg) no-repeat 50% /
-    110% 110%;
-}
-
-.phoneBackSide {
-  width: 100%;
-  height: 100%;
-  background: url(../img/backside.jpg) no-repeat 50% / cover;
-  border-radius: 10px;
-}
-
-.phoneTopSide,
-.phoneBottomSide {
-  width: 100%;
-  height: 35px;
-  background-color: #7d7483;
-}
-
 .rotatRemoveBtn {
   position: fixed;
   top: 50px;
@@ -70,7 +35,7 @@ body {
   z-index: 20;
 }
 
-/* ---------- 3D style Room---------- */
+/* ---------- 3D style Room ---------- */
 
 .stage3Droom {
   width: 800px;
@@ -201,6 +166,40 @@ body {
   position: absolute;
   top: 0;
   left: 0;
+}
+
+
+.phoneFront {
+  width: 100%;
+  height: 100%;
+  background-color: #232323;
+  overflow: hidden;
+  user-select: none;
+  margin: auto;
+  border-radius: 10px;
+}
+
+.phoneLeftSide,
+.phoneRightSide {
+  height: 100%;
+  width: 35px;
+  background-color: #232323;
+  background: url(../img/Screenshot_20250802_162933_Gallery.jpg) no-repeat 50% /
+    110% 110%;
+}
+
+.phoneBackSide {
+  width: 100%;
+  height: 100%;
+  background: url(../img/backside.jpg) no-repeat 50% / cover;
+  border-radius: 10px;
+}
+
+.phoneTopSide,
+.phoneBottomSide {
+  width: 100%;
+  height: 35px;
+  background-color: #7d7483;
 }
 
 .allSideOfPhone > .phoneFront {
