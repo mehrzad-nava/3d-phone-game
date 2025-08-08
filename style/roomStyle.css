@@ -50,6 +50,23 @@ body {
   display: flex;
   justify-content: center;
   align-items: end;
+  position: relative;
+  transition: 0.7s;
+}
+
+@keyframes wallk {
+    0%{
+        right: -8px;
+        top: 0;
+    }
+    50%{
+        right: 0;
+        top: 10px;
+    }
+    100%{
+        right: 8px;
+        top: 0;
+    }
 }
 
 .allSideRoom > div {
@@ -108,6 +125,22 @@ body {
   transform-style: preserve-3d;
   border-radius: 20px;
   margin: auto;
+  cursor: pointer;
+}
+
+.allSideRoom > .stage3DPhone.active{
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  backdrop-filter: blur(5px);
+}
+
+.allSideRoom > .stage3DPhone.active .allSideOfPhone {
+  transform: scale(0.3);
+
 }
 
 .allSideOfPhone > div {

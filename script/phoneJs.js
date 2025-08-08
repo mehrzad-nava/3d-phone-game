@@ -189,11 +189,11 @@ let sensitviti = 0.01;
 let mousedown = false;
 let rotatY = 0;
 let rotatX = 0;
-let phoneInTabl = true;
+let phoneInTabl = false;
 
 document.addEventListener("mousedown", (e) => {
   if (!e.target.closest(".allSideOfPhone")) {
-    mousedown = true;
+    if (phoneInTabl == true) mousedown = true;
     musePageY = e.clientY;
     musePageX = e.clientX;
   }
@@ -215,7 +215,7 @@ document.addEventListener("mousemove", (e) => {
     rotatY += deltaX * sensitviti;
     rotatX -= deltaY * sensitviti;
 
-    allSideOfPhone.style.transform = `rotateY(${rotatY}deg) rotateX(${rotatX}deg)`;
+    allSideOfPhone.style.transform = ` scale(0.3) rotateY(${rotatY}deg) rotateX(${rotatX}deg)`;
   }
 });
 
@@ -224,7 +224,7 @@ rotatRemoveBtn.addEventListener("click", () => {
   rotatY = 0;
   rotatX = 0;
   allSideOfPhone.style.transition = "0.8s";
-  allSideOfPhone.style.transform = `rotateY(${rotatY}deg) rotateX(${rotatX}deg)`;
+  allSideOfPhone.style.transform = ` scale(0.3) rotateY(${rotatY}deg) rotateX(${rotatX}deg)`;
   setTimeout(() => {
     allSideOfPhone.style.transition = "none";
   }, 800);
@@ -236,9 +236,51 @@ rotatRemoveBtn.addEventListener("click", () => {
 // camera move with W key
 
 let isWPressed = false;
+let walkInterval;
+let translateZ = 170;
+let walkStep = 50;
+let endWalk = false;
+
+stopWalking = () => {
+  allSideRoom.style.animation = "none";
+  audioWalk2.pause();
+  clearInterval(walkInterval);
+};
 
 document.addEventListener("keydown", (e) => {
   if ((e.key === "w" || e.key === "W") && !isWPressed) {
     isWPressed = true;
+    if (isWPressed == true) {
+      allSideRoom.style.animation = "wallk 0.7s linear infinite alternate";
+
+      walkInterval = setInterval(() => {
+        if (translateZ < 620) {
+          translateZ += walkStep;
+        } else {
+          stopWalking();
+          endWalk = true;
+        }
+        allSideRoom.style.transform = `translateZ(${translateZ}px)`;
+        translateZ = translateZ;
+        audioWalk2.currentTime = 0;
+        audioWalk2.play();
+      }, 700);
+    }
+  }
+});
+
+document.addEventListener("keyup", (e) => {
+  if ((e.key === "w" || e.key === "W") && isWPressed) {
+    isWPressed = false;
+    if (isWPressed == false) {
+      stopWalking();
+    }
+  }
+});
+
+allSideOfPhone.addEventListener("click", () => {
+  if (endWalk == true) {
+    stage3DPhone.classList.add("active");
+    phoneInTabl = true;
   }
 });
