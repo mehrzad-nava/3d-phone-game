@@ -47,12 +47,23 @@ body {
   margin: auto;
   transform-style: preserve-3d;
   transform: translateZ(170px);
+  transform-origin: 50% 0;
   display: flex;
   justify-content: center;
   align-items: end;
   position: relative;
   transition: 0.7s;
+  /* animation: m 1s infinite linear alternate; */
 }
+
+/* @keyframes m {
+  to{
+    transform: translateZ(170px) translateX(50px) rotateY(-20deg);
+  }
+  from{
+    transform: translateZ(170px) translateX(-50px) rotateY(20deg);
+  }
+} */
 
 @keyframes wallk {
   0% {
@@ -92,11 +103,11 @@ body {
 }
 
 .allSideRoom > .wallOne {
-  transform: rotateY(0) translateZ(350px);
+  transform: rotateY(0) translateZ(400px);
   background: url(../img/wall5.jpeg) 50% / 100% 150%;
 }
 .allSideRoom > .wallLefr {
-  transform: rotateY(90deg) translateZ(350px);
+  transform: rotateY(90deg) translateZ(400px);
   background: url(../img/wall5.jpeg) 50% / 100% 150%;
 }
 .allSideRoom > .wallBack {
@@ -104,11 +115,11 @@ body {
   background: url(../img/wall5.jpeg) 50% / 100% 150%;
 }
 .allSideRoom > .wallRight {
-  transform: rotateY(-90deg) translateZ(350px);
+  transform: rotateY(-90deg) translateZ(400px);
   background: url(../img/wall5.jpeg) 50% / 100% 150%;
 }
 .allSideRoom > .wallTop {
-  transform: rotateX(90deg) translateZ(350px);
+  transform: rotateX(90deg) translateZ(400px);
   background: url(../img/wall.jpg) 50% / cover;
 }
 .allSideRoom > .wallBottom {
@@ -132,10 +143,10 @@ body {
   width: 100vw;
   height: 100vh;
   background: url(../img/wall5.jpeg) 50% / cover;
-  background-color: #fff;
   display: flex;
   justify-content: center;
   align-items: center;
+  perspective : 1500px ;
 }
 
 .allSideOfPhone {
@@ -208,10 +219,10 @@ body {
 /* ---------- App Icon ---------- */
 
 .appIcone {
-  width: 70px;
-  height: 70px;
+  width: 60px;
+  height: 60px;
   cursor: pointer;
-  border-radius: 30px;
+  border-radius: 20px;
 }
 
 .appIcone.flashlight {
@@ -343,7 +354,6 @@ body {
   height: 835px;
   position: absolute;
   top: -805px;
-  /* top: 0; */
   left: 0;
   transition: 0.5s;
   display: flex;
@@ -354,6 +364,7 @@ body {
 }
 
 .navMenuTop.active {
+  top: 0;
   flex-flow: row wrap;
   align-content: flex-start;
   backdrop-filter: blur(15px);
@@ -419,7 +430,6 @@ body {
 .navMenuTop .BottomNav {
   width: 95%;
   height: calc(100% - 50px);
-  /* visibility: hidden; */
   opacity: 0;
   transition: 1s;
   display: flex;
@@ -432,7 +442,6 @@ body {
 }
 
 .navMenuTop.active .BottomNav {
-  /* visibility: visible;  */
   opacity: 1;
 }
 
@@ -463,15 +472,17 @@ body {
 .navMenuTop .BottomNav .containerRange {
   width: 100%;
   height: 200px;
+  padding: 30px 0;
+  box-sizing: border-box;
   display: flex;
   flex-flow: row wrap;
   justify-content: center;
-  align-content: center;
+  align-content: space-around;
   gap: 10px;
 }
 
 .navMenuTop .BottomNav .containerRange .rangeNav {
-  height: 55px;
+  height: 50px;
   width: 75%;
   background-color: #333;
   border-radius: 50px;
@@ -496,8 +507,8 @@ body {
 /* ---------- Nav Menu Items Icone---------- */
 
 .navbarItems {
-  width: 55px;
-  height: 55px;
+  width: 50px;
+  height: 50px;
   background-color: #fff;
   border-radius: 50px;
   cursor: pointer;

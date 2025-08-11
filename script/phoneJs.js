@@ -1,85 +1,18 @@
-const stage3Droom = document.querySelector(".stage3Droom");
-const tablPhone = document.querySelector(".allSideRoom > .table .phoneInTabl");
-const allSideRoom = document.querySelector(".allSideRoom");
-const containerMain = document.querySelector(".containerMain");
-const stage3DPhone = document.querySelector(".stage3DPhone");
-
-const phoneFront = document.querySelector(".phoneFront");
-
-const allSideOfPhone = document.querySelector(".allSideOfPhone");
-
-const lockScreen = document.querySelector(".lockScreen");
-const clockLockScreen = document.querySelector(".lockScreen .clockLockScreen");
-const fingerprintLockScreen = document.querySelector(
-  ".lockScreen .lockScreenBottom .fingerprint"
-);
-
-const homePage = document.querySelector(".homePage");
-const navMenuTop = document.querySelector(".navMenuTop");
-const topNav = document.querySelector(".navMenuTop .topNav");
-const topNavClockItem = document.querySelector(".navMenuTop .topNav .clock");
-const rangeNav = document.querySelectorAll(
-  ".navMenuTop .BottomNav .containerRange .rangeNav"
-);
-const rangeNavPercentage = document.querySelectorAll(
-  ".navMenuTop .BottomNav .containerRange .rangeNav .Percentage"
-);
-
-const rotatRemoveBtn = document.querySelector(".rotatRemoveBtn");
-
 // top nav bar in phone
 
-let startY = 0;
-let isDragging = false;
-let navMenuTopStyleTop = -815;
+let navTop = false;
 
-onMouseUp = () => {
-  isDragging = false;
-  if (navMenuTopStyleTop <= -790) {
-    navMenuTopStyleTop = -805;
-    navMenuTop.style.top = navMenuTopStyleTop + "px";
-    topNav.style.cursor = "auto";
+navMenuTop.addEventListener('click' , (e)=>{
+  if(navTop == false){
+    navMenuTop.classList.add('active')
+    navTop = true;
   }
-  document.removeEventListener("mouseup", onMouseUp);
-};
-
-navMenuTop.addEventListener("mousedown", (e) => {
-  startY = e.pageY;
-  isDragging = true;
-  document.addEventListener("mouseup", onMouseUp);
-  topNav.style.cursor = "grabbing";
-});
-
-navMenuTop.addEventListener("mouseleave", () => {
-  isDragging = false;
-});
-navMenuTop.addEventListener("mouseenter", () => {
-  topNav.style.cursor = "grab";
-});
-
-navMenuTop.addEventListener("mousemove", (e) => {
-  let movePageY = e.pageY;
-  if (isDragging == true) {
-    if (movePageY > startY && navMenuTopStyleTop < 0) {
-      navMenuTopStyleTop += 5;
-      navMenuTop.style.top = navMenuTopStyleTop + "px";
-
-      if (navMenuTopStyleTop > -790) {
-        navMenuTopStyleTop = 0;
-        navMenuTop.style.top = navMenuTopStyleTop + "px";
-        navMenuTop.classList.add("active");
-      }
-    } else if (movePageY < startY) {
-      navMenuTopStyleTop += -5;
-      navMenuTop.style.top = navMenuTopStyleTop + "px";
-      if (navMenuTopStyleTop < -50) {
-        navMenuTopStyleTop = -805;
-        navMenuTop.style.top = navMenuTopStyleTop + "px";
-        navMenuTop.classList.remove("active");
-      }
-    }
+  else if(navTop == true && !e.target.closest('.navMenuTop > ul > li')){
+    console.log('1')
+    navMenuTop.classList.remove('active')
+    navTop = false;
   }
-});
+})
 
 // nav range settings
 
@@ -140,11 +73,10 @@ let sensitviti = 0.01;
 let mousedown = false;
 let rotatY = 0;
 let rotatX = 0;
-let phoneInTabl = false;
 
 document.addEventListener("mousedown", (e) => {
   if (!e.target.closest(".allSideOfPhone")) {
-    if (phoneInTabl == true) mousedown = true;
+    if (stage3Droom.classList.contains("not-active")) mousedown = true;
     musePageY = e.clientY;
     musePageX = e.clientX;
   }
@@ -158,7 +90,7 @@ document.addEventListener("mousemove", (e) => {
   if (mousedown == true) {
     setTimeout(() => {
       rotatRemoveBtn.style.left = "100px";
-    }, 2000);
+    }, 1000);
 
     deltaX = e.clientX - musePageX;
     deltaY = e.clientY - musePageY;
@@ -171,7 +103,6 @@ document.addEventListener("mousemove", (e) => {
 });
 
 rotatRemoveBtn.addEventListener("click", () => {
-  console.log("1");
   rotatY = 0;
   rotatX = 0;
   allSideOfPhone.style.transition = "0.8s";
@@ -181,10 +112,10 @@ rotatRemoveBtn.addEventListener("click", () => {
   }, 800);
   setTimeout(() => {
     rotatRemoveBtn.style.left = "-200px";
-  }, 1000);
+  }, 800);
 });
 
-// camera move with W key
+// camera move with W key || walk
 
 let isWPressed = false;
 let walkInterval;
@@ -234,6 +165,5 @@ tablPhone.addEventListener("click", () => {
   if (endWalk == true) {
     stage3Droom.classList.add("not-active");
     stage3DPhone.classList.remove("not-active");
-    phoneInTabl = true;
   }
 });
