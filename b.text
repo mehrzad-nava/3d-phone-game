@@ -1,0 +1,56 @@
+        <div class="phoneFront">
+          <!-- Lock Screen -->
+          <div class="lockScreen">
+            <h1 class="clockLockScreen"></h1>
+            <div class="lockScreenBottom">
+              <div class="appIcone flashlight"></div>
+              <div class="appIcone fingerprint"></div>
+              <div class="appIcone camera"></div>
+            </div>
+          </div>
+          <!-- Home Page -->
+          <div class="homePage">
+            <div class="homePageBottom">
+              <div class="appIcone call"></div>
+              <div class="appIcone gallery"></div>
+              <div class="appIcone sms"></div>
+              <div class="appIcone camera"></div>
+            </div>
+            <div class="homeIndicator"></div>
+          </div>
+
+          <nav class="navMenuTop">
+            <ul class="topNav">
+              <li class="navTopItems clock"></li>
+              <li class="navTopItems wifi"></li>
+              <li class="navTopItems Antenna"></li>
+              <li class="navTopItems Charging"><span>63</span></li>
+            </ul>
+            <ul class="BottomNav">
+              <li class="topNI">
+                <div class="navbarItems wifi"></div>
+                Wifi
+              </li>
+              <li class="topNI">
+                <div class="navbarItems Bluetooth"></div>
+                Bluetooth
+              </li>
+              <li class="containerItems">
+                <div class="navbarItems screenShot"></div>
+                <div class="navbarItems mobileNet"></div>
+                <div class="navbarItems flashlight"></div>
+                <div class="navbarItems airplaneMode"></div>
+              </li>
+              <li class="containerRange">
+                <div class="brightnessRange rangeNav">
+                  <div class="Percentage"></div>
+                </div>
+                <div class="navbarItems darckModeNavBtn"></div>
+                <div class="audioRange rangeNav">
+                  <div class="Percentage"></div>
+                </div>
+                <div class="navbarItems silentNavBtn"></div>
+              </li>
+            </ul>
+          </nav>
+        </div>

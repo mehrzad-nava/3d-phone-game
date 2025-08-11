@@ -1,3 +1,5 @@
+const stage3Droom = document.querySelector(".stage3Droom");
+const tablPhone = document.querySelector(".allSideRoom > .table .phoneInTabl");
 const allSideRoom = document.querySelector(".allSideRoom");
 const containerMain = document.querySelector(".containerMain");
 const stage3DPhone = document.querySelector(".stage3DPhone");
@@ -81,57 +83,6 @@ navMenuTop.addEventListener("mousemove", (e) => {
 
 // nav range settings
 
-let rangChange = false;
-let rangePageX = 0;
-let clickRange;
-let PercentageWidth;
-let rangePercentage;
-
-moveChangeFunction = (number) => {
-  PercentageWidth = Math.round(
-    (rangeNavPercentage[number].offsetWidth / rangeNav[number].offsetWidth) *
-      100
-  );
-  rangeNav[number].addEventListener("mousemove", (e) => {
-    if (rangChange == true) {
-      rangePageX = e.clientX - clickRange;
-      rangePercentage = PercentageWidth + rangePageX * 0.35;
-      rangeNavPercentage[number].style.width = rangePercentage + "%";
-      isDragging = false;
-    }
-  });
-};
-
-moveChangeFunction(0);
-moveChangeFunction(1);
-
-rangeNav[0].addEventListener("mousemove", (e) => {
-  if (rangChange == true) {
-    if (rangePercentage < 100 && rangePercentage > 0) {
-      phoneFront.style.filter = `brightness(${rangeNavPercentage[0].style.width})`;
-      if (rangePercentage < 40) {
-        phoneFront.style.filter = `brightness(40%)`;
-      } else if (rangePercentage > 70) {
-        phoneFront.style.filter = `brightness(100%)`;
-      }
-    }
-  }
-});
-
-rangeMouseUp = () => {
-  rangChange = false;
-  isDragging = true;
-  document.removeEventListener("mouseup", rangeMouseUp);
-};
-
-rangeNav.forEach((e) => {
-  e.addEventListener("mousedown", (e) => {
-    rangChange = true;
-    clickRange = e.clientX;
-    isDragging = false;
-    document.addEventListener("mouseup", rangeMouseUp);
-  });
-});
 
 // display change
 
@@ -215,7 +166,7 @@ document.addEventListener("mousemove", (e) => {
     rotatY += deltaX * sensitviti;
     rotatX -= deltaY * sensitviti;
 
-    allSideOfPhone.style.transform = ` scale(0.3) rotateY(${rotatY}deg) rotateX(${rotatX}deg)`;
+    allSideOfPhone.style.transform = `rotateY(${rotatY}deg) rotateX(${rotatX}deg)`;
   }
 });
 
@@ -224,7 +175,7 @@ rotatRemoveBtn.addEventListener("click", () => {
   rotatY = 0;
   rotatX = 0;
   allSideOfPhone.style.transition = "0.8s";
-  allSideOfPhone.style.transform = ` scale(0.3) rotateY(${rotatY}deg) rotateX(${rotatX}deg)`;
+  allSideOfPhone.style.transform = `rotateY(${rotatY}deg) rotateX(${rotatX}deg)`;
   setTimeout(() => {
     allSideOfPhone.style.transition = "none";
   }, 800);
@@ -259,6 +210,7 @@ document.addEventListener("keydown", (e) => {
         } else {
           stopWalking();
           endWalk = true;
+          tablPhone.style.cursor = 'pointer'
         }
         allSideRoom.style.transform = `translateZ(${translateZ}px)`;
         translateZ = translateZ;
@@ -278,9 +230,10 @@ document.addEventListener("keyup", (e) => {
   }
 });
 
-allSideOfPhone.addEventListener("click", () => {
+tablPhone.addEventListener("click", () => {
   if (endWalk == true) {
-    stage3DPhone.classList.add("active");
+    stage3Droom.classList.add("not-active");
+    stage3DPhone.classList.remove("not-active");
     phoneInTabl = true;
   }
 });
