@@ -5,18 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>phone-s21</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet"/>
-    <link rel="shortcut icon" href="img/iconsAndroid.png" type="image/x-icon">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="shortcut icon" href="img/iconsAndroid.png" type="image/x-icon" />
     <link rel="stylesheet" href="style/roomStyle.css" />
   </head>
   <body>
-    <audio id="audioWalk1" src="img/walking1.mp3"></audio>
+    <audio id="audioWalk3" src="img/walking3.mp3"></audio>
     <audio id="audioWalk2" src="img/walking2.mp3"></audio>
 
-    <div class="stage3DPhone">
+    <div class="stage3DPhone not-active">
       <div class="allSideOfPhone">
         <div class="phoneFront">
-
           <!-- Lock Screen -->
           <div class="lockScreen">
             <h1 class="clockLockScreen"></h1>
@@ -93,6 +95,17 @@
         <div class="wallRight"></div>
         <div class="wallTop"></div>
         <div class="wallBottom"></div>
+      </div>
+    </div>
+
+    <div class="stage3Dyard">
+      <div class="yardAllSide">
+        <div class="yardFront"><div class="wallyard"></div></div>
+        <div class="homeYard"><div class="yardHomeDoor"></div></div>
+        <div class="yardleft"><div class="wallyard"></div></div>
+        <div class="yardRight"><div class="wallyard"></div></div>
+        <div class="yardBack"><div class="wallyard"></div></div>
+        <div class="yardBottom"></div>
       </div>
     </div>
 

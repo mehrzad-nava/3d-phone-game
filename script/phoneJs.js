@@ -2,20 +2,18 @@
 
 let navTop = false;
 
-navMenuTop.addEventListener('click' , (e)=>{
-  if(navTop == false){
-    navMenuTop.classList.add('active')
+navMenuTop.addEventListener("click", (e) => {
+  if (navTop == false) {
+    navMenuTop.classList.add("active");
     navTop = true;
-  }
-  else if(navTop == true && !e.target.closest('.navMenuTop > ul > li')){
-    console.log('1')
-    navMenuTop.classList.remove('active')
+  } else if (navTop == true && !e.target.closest(".navMenuTop > ul > li")) {
+    console.log("1");
+    navMenuTop.classList.remove("active");
     navTop = false;
   }
-})
+});
 
 // nav range settings
-
 
 // display change
 
@@ -76,7 +74,7 @@ let rotatX = 0;
 
 document.addEventListener("mousedown", (e) => {
   if (!e.target.closest(".allSideOfPhone")) {
-    if (stage3Droom.classList.contains("not-active")) mousedown = true;
+    if (!stage3DPhone.classList.contains("not-active")) mousedown = true;
     musePageY = e.clientY;
     musePageX = e.clientX;
   }
@@ -119,35 +117,59 @@ rotatRemoveBtn.addEventListener("click", () => {
 
 let isWPressed = false;
 let walkInterval;
-let translateZ = 170;
+let translateZRoom = 170;
+let translateZYard = -10;
 let walkStep = 50;
 let endWalk = false;
+let openDoor = false;
 
 stopWalking = () => {
   allSideRoom.style.animation = "none";
+  yardAllSide.style.animation = "none";
   audioWalk2.pause();
   clearInterval(walkInterval);
 };
+
+wallkInYard = () => {
+  if (!stage3Dyard.classList.contains("not-active") && translateZYard < 540) {
+    yardAllSide.style.animation = "wallk 0.7s linear infinite alternate";
+    walkInterval = setInterval(() => {
+      translateZYard += walkStep;
+      yardAllSide.style.transform = `translateZ(${translateZYard}px) translateY(-700px)`;
+      // audioWalk3.play()
+      console.log(translateZYard);
+      if (translateZYard >= 540) {
+        translateZYard = translateZYard;
+        stopWalking();
+        yardHomeDoor.classList.add("openDoorActive");
+        openDoor = true;
+      }
+    }, 700);
+  }
+};
+
+walkInRoom = () =>{
+  if (!stage3Droom.classList.contains("not-active") && translateZRoom < 620) {
+    allSideRoom.style.animation = "wallk 0.7s linear infinite alternate";
+    walkInterval = setInterval(() => {
+      translateZRoom += walkStep;
+      allSideRoom.style.transform = `translateZ(${translateZRoom}px)`;
+      audioWalk2.play();
+      if(translateZRoom >= 620){
+        translateZRoom = translateZRoom;
+        stopWalking();
+        endWalk = true
+      }
+    }, 700);
+  }
+}
 
 document.addEventListener("keydown", (e) => {
   if ((e.key === "w" || e.key === "W") && !isWPressed) {
     isWPressed = true;
     if (isWPressed == true) {
-      allSideRoom.style.animation = "wallk 0.7s linear infinite alternate";
-
-      walkInterval = setInterval(() => {
-        if (translateZ < 620) {
-          translateZ += walkStep;
-        } else {
-          stopWalking();
-          endWalk = true;
-          tablPhone.style.cursor = 'pointer'
-        }
-        allSideRoom.style.transform = `translateZ(${translateZ}px)`;
-        translateZ = translateZ;
-        audioWalk2.currentTime = 0;
-        audioWalk2.play();
-      }, 700);
+      wallkInYard();
+      walkInRoom()
     }
   }
 });
@@ -158,6 +180,13 @@ document.addEventListener("keyup", (e) => {
     if (isWPressed == false) {
       stopWalking();
     }
+  }
+});
+
+yardHomeDoor.addEventListener("click", () => {
+  if (openDoor == true) {
+    stage3Dyard.classList.add("not-active");
+    stage3Droom.classList.remove("not-active");
   }
 });
 

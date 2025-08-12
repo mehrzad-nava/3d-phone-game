@@ -1,3 +1,6 @@
+const stage3Dyard = document.querySelector(".stage3Dyard");
+const yardAllSide = document.querySelector(".stage3Dyard .yardAllSide");
+const yardHomeDoor = document.querySelector(".yardAllSide .homeYard .yardHomeDoor");
 const stage3Droom = document.querySelector(".stage3Droom");
 const tablPhone = document.querySelector(".allSideRoom > .table .phoneInTabl");
 const allSideRoom = document.querySelector(".allSideRoom");
