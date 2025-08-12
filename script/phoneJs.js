@@ -73,8 +73,9 @@ let rotatY = 0;
 let rotatX = 0;
 
 document.addEventListener("mousedown", (e) => {
-  if (!e.target.closest(".allSideOfPhone")) {
-    if (!stage3DPhone.classList.contains("not-active")) mousedown = true;
+  if (!e.target.closest(".allSideOfPhone") || !e.target.closest(".allSideCar")) {
+    if (!stage3DPhone.classList.contains("not-active")
+    || !carview.classList.contains("not-active")) mousedown = true;
     musePageY = e.clientY;
     musePageX = e.clientX;
   }
@@ -96,7 +97,14 @@ document.addEventListener("mousemove", (e) => {
     rotatY += deltaX * sensitviti;
     rotatX -= deltaY * sensitviti;
 
-    allSideOfPhone.style.transform = `rotateY(${rotatY}deg) rotateX(${rotatX}deg)`;
+    if(stage3DPhone.classList.contains("not-active")){
+      allSideOfPhone.style.transform = `rotateY(${rotatY}deg) rotateX(${rotatX}deg)`;
+    }
+    if(!carview.classList.contains("not-active")){
+      allSideCar.style.transform = `rotateY(${rotatY}deg) rotateX(${rotatX}deg)`;
+    }
+
+    
   }
 });
 
@@ -105,8 +113,11 @@ rotatRemoveBtn.addEventListener("click", () => {
   rotatX = 0;
   allSideOfPhone.style.transition = "0.8s";
   allSideOfPhone.style.transform = `rotateY(${rotatY}deg) rotateX(${rotatX}deg)`;
+  allSideCar.style.transition = " 0.8s";
+  allSideCar.style.transform = `rotateY(${rotatY}deg) rotateX(${rotatX}deg)`;
   setTimeout(() => {
     allSideOfPhone.style.transition = "none";
+    allSideCar.style.transition = "none";
   }, 800);
   setTimeout(() => {
     rotatRemoveBtn.style.left = "-200px";
@@ -168,6 +179,7 @@ document.addEventListener("keydown", (e) => {
   if ((e.key === "w" || e.key === "W") && !isWPressed) {
     isWPressed = true;
     if (isWPressed == true) {
+      console.log('1')
       wallkInYard();
       walkInRoom()
     }

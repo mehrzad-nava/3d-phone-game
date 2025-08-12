@@ -35,6 +35,23 @@ body {
   z-index: 20;
 }
 
+.stage3Dyard.not-active {
+  display: none;
+}
+
+.stage3Droom.not-active {
+  margin: 0 0;
+  display: none;
+}
+
+.stage3DPhone.not-active {
+  display: none;
+}
+
+.carview.not-active {
+  display: none;
+}
+
 /* ---------- 3D style Yard ---------- */
 
 .stage3Dyard {
@@ -66,7 +83,7 @@ body {
   align-items: end;
 }
 
-.yardAllSide .homeYard{
+.yardAllSide .homeYard {
   width: 80%;
   height: 1000px;
   background: url(../img/home.png) no-repeat 50% 50% / 100%;
@@ -74,7 +91,7 @@ body {
   position: relative;
 }
 
-.yardAllSide .homeYard .yardHomeDoor{
+.yardAllSide .homeYard .yardHomeDoor {
   width: 188px;
   height: 424px;
   position: absolute;
@@ -85,10 +102,10 @@ body {
   transition: 0.2s;
 }
 
-.yardAllSide .homeYard .yardHomeDoor.openDoorActive{
+.yardAllSide .homeYard .yardHomeDoor.openDoorActive {
   opacity: 1;
   cursor: pointer;
-  box-shadow: 0 0 70px 50px #5fa88d , inset 0 0 50px 10px #5fa88d;
+  box-shadow: 0 0 70px 50px #5fa88d, inset 0 0 50px 10px #5fa88d;
 }
 
 .yardAllSide .wallyard {
@@ -102,7 +119,7 @@ body {
   transform: rotateX(-90deg) translateZ(700px);
 }
 
-.yardAllSide > .yardFront{
+.yardAllSide > .yardFront {
   transform: rotateY(0deg) translateZ(700px);
 }
 
@@ -120,13 +137,174 @@ body {
 
 /* ---------- 3D style Room ---------- */
 
+.carview {
+  width: 100vw;
+  height: 100vh;
+  background: #ccc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.stage3Dcar {
+  width: 1200px;
+  height: 800px;
+  perspective: 1500px;
+  transform: translateY(-300px);
+}
+
+.allSideCar {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  display: flex;
+  justify-content: center;
+  transform-origin: 50% 100%;
+  /* transform:translateZ(-150px); */
+}
+
+.allSideCar > div {
+  position: absolute;
+  border: 1px solid #000;
+}
+
+.allSideCar > .frontCar .carLight,
+.allSideCar > .backCar .carLight {
+  width: 50px;
+  height: 50px;
+  background-color: rgb(255, 238, 0);
+  border-radius: 50px;
+  border: 2px solid #000;
+  margin-bottom: 10px;
+}
+
+.allSideCar > .backCar .carLight {
+  width: 70px;
+  height: 40px;
+  border-radius: 5px;
+  background-color: red;
+}
+
+.allSideCar > .frontCar .separ,
+.allSideCar > .backCar .separ{
+  width: 100%;
+  height: 40px;
+  background-color: #555;
+}
+
+.allSideCar > .frontCar,
+.allSideCar > .backCar {
+  display: flex;
+  align-content: end;
+  justify-content: space-around;
+  flex-flow: row wrap;
+}
+
+.allSideCar .Wheel{
+  margin-top: 50px;
+  width: 150px;
+  height: 150px;
+  border-radius: 100px;
+  background-color: #000;
+}
+
+.allSideCar > .frontCar {
+  background-color: #e87729;
+  width: 500px;
+  height: 150px;
+  transform: translateZ(450px) translateY(700px);
+}
+
+.allSideCar > .backCar {
+  background-color: #e87729;
+  width: 500px;
+  height: 150px;
+  transform: translateZ(-450px) translateY(700px);
+}
+
+.allSideCar > .leftCar {
+  background-color: #e87729;
+  width: 900px;
+  height: 150px;
+  transform: rotateY(-90deg) translateZ(250px) translateY(700px);
+  display: flex;
+  justify-content: space-around;
+}
+
+.allSideCar > .rightCar {
+  background-color: #e87729;
+  width: 900px;
+  height: 150px;
+  transform: rotateY(90deg) translateZ(250px) translateY(700px);
+  display: flex;
+  justify-content: space-around;
+}
+
+.allSideCar > .frontGlass {
+  width: 500px;
+  height: 150px;
+  background-color: #c5f0fff3;
+  transform: translateZ(150px) translateY(550px);
+}
+
+.allSideCar > .backGlass {
+  width: 500px;
+  height: 150px;
+  background-color: #c5f0fff3;
+  transform: translateZ(-250px) translateY(550px);
+}
+
+.allSideCar > .leftGlass {
+  width: 400px;
+  height: 150px;
+  background-color: #c5f0fff3;
+  transform: rotateY(-90deg) translateZ(250px) translateX(-50px)
+    translateY(550px);
+}
+
+.allSideCar > .rightGlass {
+  width: 400px;
+  height: 150px;
+  background-color: #c5f0fff3;
+  transform: rotateY(90deg) translateZ(250px) translateX(50px) translateY(550px);
+}
+
+.allSideCar > .caput {
+  background-color: #e76101;
+  width: 500px;
+  height: 300px;
+  transform: rotateX(-90deg) translateZ(550px) translateY(-300px);
+}
+
+.allSideCar > .caputBack {
+  background-color: #e76101;
+  width: 500px;
+  height: 200px;
+  transform: rotateX(-90deg) translateZ(600px) translateY(350px);
+}
+
+.allSideCar > .topCar {
+  width: 500px;
+  height: 400px;
+  background-color: #e76101;
+  transform: rotateX(90deg) translateZ(-350px) translateY(-50px);
+}
+
+.allSideCar > .bottomCar {
+  width: 500px;
+  height: 900px;
+  background-color: #111;
+  transform: rotateX(-90deg) translateZ(400px);
+}
+
+/* ---------- 3D style Room ---------- */
+
 .stage3Droom {
   width: 800px;
   height: 800px;
   perspective: 500px;
   transform-style: preserve-3d;
   margin: auto;
-
 }
 
 .allSideRoom {
@@ -215,19 +393,6 @@ body {
 }
 
 /* ---------- 3D style Phone ---------- */
-
-.stage3Dyard.not-active{
-  display: none;
-}
-
-.stage3Droom.not-active {
-  margin: 0 0;
-  display: none;
-}
-
-.stage3DPhone.not-active {
-  display: none;
-}
 
 .stage3DPhone {
   width: 100vw;
