@@ -1,6 +1,11 @@
 const stage3Dyard = document.querySelector(".stage3Dyard");
 const yardAllSide = document.querySelector(".stage3Dyard .yardAllSide");
 const yardHomeDoor = document.querySelector(".yardAllSide .homeYard .yardHomeDoor");
+const yardGarageDoor = document.querySelector(".yardAllSide .garageYard .yardGarageDoor");
+
+const stage3Dgarage = document.querySelector(".stage3Dgarage");
+const allSideGarage = document.querySelector(".allSideGarage");
+const carGarage = document.querySelector(".allSideGarage > .carGarage");
 
 const carview = document.querySelector(".carview");
 const stage3Dcar = document.querySelector(".stage3Dcar");

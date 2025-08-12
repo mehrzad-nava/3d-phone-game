@@ -73,9 +73,10 @@ let rotatY = 0;
 let rotatX = 0;
 
 document.addEventListener("mousedown", (e) => {
-  if (!e.target.closest(".allSideOfPhone") || !e.target.closest(".allSideCar")) {
+  if (!e.target.closest(".allSideOfPhone")) {
+    console.log('5')
     if (!stage3DPhone.classList.contains("not-active")
-    || !carview.classList.contains("not-active")) mousedown = true;
+    || !carview.classList.contains("not-active")){mousedown = true;}
     musePageY = e.clientY;
     musePageX = e.clientX;
   }
@@ -97,7 +98,7 @@ document.addEventListener("mousemove", (e) => {
     rotatY += deltaX * sensitviti;
     rotatX -= deltaY * sensitviti;
 
-    if(stage3DPhone.classList.contains("not-active")){
+    if(!stage3DPhone.classList.contains("not-active")){
       allSideOfPhone.style.transform = `rotateY(${rotatY}deg) rotateX(${rotatX}deg)`;
     }
     if(!carview.classList.contains("not-active")){
@@ -137,36 +138,40 @@ let openDoor = false;
 stopWalking = () => {
   allSideRoom.style.animation = "none";
   yardAllSide.style.animation = "none";
+  allSideGarage.style.animation = "none";
   audioWalk2.pause();
   clearInterval(walkInterval);
 };
 
 wallkInYard = () => {
   if (!stage3Dyard.classList.contains("not-active") && translateZYard < 540) {
-    yardAllSide.style.animation = "wallk 0.7s linear infinite alternate";
+    yardAllSide.style.animation = "wallk 0.6s linear infinite alternate";
     walkInterval = setInterval(() => {
-      translateZYard += walkStep;
+      translateZYard += walkStep + 20;
       yardAllSide.style.transform = `translateZ(${translateZYard}px) translateY(-700px)`;
-      // audioWalk3.play()
-      console.log(translateZYard);
       if (translateZYard >= 540) {
         translateZYard = translateZYard;
         stopWalking();
-        yardHomeDoor.classList.add("openDoorActive");
+        yardAllSide.classList.add("openDoorActive");
         openDoor = true;
       }
-    }, 700);
+    }, 600);
   }
 };
 
 walkInRoom = () =>{
-  if (!stage3Droom.classList.contains("not-active") && translateZRoom < 620) {
+  if ((!stage3Droom.classList.contains("not-active") && translateZRoom < 620)
+  || (!stage3Dgarage.classList.contains("not-active") && translateZRoom < 370)) {
     allSideRoom.style.animation = "wallk 0.7s linear infinite alternate";
+    allSideGarage.style.animation = "wallk 0.7s linear infinite alternate";
     walkInterval = setInterval(() => {
+
       translateZRoom += walkStep;
       allSideRoom.style.transform = `translateZ(${translateZRoom}px)`;
+      allSideGarage.style.transform = `translateZ(${translateZRoom}px)`;
       audioWalk2.play();
-      if(translateZRoom >= 620){
+      if((!stage3Droom.classList.contains("not-active") && translateZRoom >= 620)
+      || !stage3Dgarage.classList.contains("not-active") && translateZRoom >= 370){
         translateZRoom = translateZRoom;
         stopWalking();
         endWalk = true
@@ -202,9 +207,21 @@ yardHomeDoor.addEventListener("click", () => {
   }
 });
 
+yardGarageDoor.addEventListener("click", () => {
+  if (openDoor == true) {
+    stage3Dyard.classList.add("not-active");
+    stage3Dgarage.classList.remove("not-active");
+  }
+});
+
 tablPhone.addEventListener("click", () => {
   if (endWalk == true) {
     stage3Droom.classList.add("not-active");
     stage3DPhone.classList.remove("not-active");
   }
+});
+
+carGarage.addEventListener("click", () => {
+    stage3Dgarage.classList.add("not-active");
+    carview.classList.remove("not-active");
 });

@@ -3,10 +3,8 @@ body {
   padding: 0;
   box-sizing: border-box;
   overflow: hidden;
-  background: url(../img/sky.jpeg) 0 0 / 100% 100%;
   font-family: "Roboto", sans-serif;
-  width: 100vw;
-  height: 100vh;
+  background-color: #222;
 }
 
 * {
@@ -48,6 +46,11 @@ body {
   display: none;
 }
 
+.stage3Dgarage.not-active {
+  display: none;
+}
+
+
 .carview.not-active {
   display: none;
 }
@@ -55,8 +58,9 @@ body {
 /* ---------- 3D style Yard ---------- */
 
 .stage3Dyard {
-  width: 1700px;
-  height: 900px;
+  width: 100vw;
+  height: 100vh;
+  background: url(../img/sky2.jpeg) 0 0 / 100% 100%;
   margin: auto;
   perspective: 500px;
 }
@@ -70,7 +74,7 @@ body {
   position: relative;
   transition: 0.7s;
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: end;
   /* animation: wallk 0.7s linear infinite alternate; */
 }
@@ -83,17 +87,41 @@ body {
   align-items: end;
 }
 
+.yardAllSide .garageYard{
+  width: 600px;
+  height: 700px;
+  transform: translateZ(-412px) translateY(130px) translateX(1000px);
+  background: url(../img/garage1.png) no-repeat 50% 100% / 130%;
+  display: flex;
+  justify-content: center;
+}
+
+.yardAllSide .garageYard .yardGarageDoor{
+  width: 380px;
+  height: 290px;
+  position: relative;
+  bottom: 130px;
+  opacity: 0;
+  transition: 0.2s;
+}
+
+.yardAllSide.openDoorActive .garageYard .yardGarageDoor{
+  opacity: 1;
+  cursor: pointer;
+  box-shadow: 0 0 70px 50px #5fa88d, inset 0 0 50px 10px #5fa88d;
+}
+
 .yardAllSide .homeYard {
-  width: 80%;
+  width: 1020px;
   height: 1000px;
-  background: url(../img/home.png) no-repeat 50% 50% / 100%;
-  transform: translateZ(-400px) translateY(65px);
+  background: url(../img/home.png) no-repeat 50% 0% / 110%;
+  transform: translateZ(-400px) translateY(65px) translateX(20px);
   position: relative;
 }
 
 .yardAllSide .homeYard .yardHomeDoor {
   width: 188px;
-  height: 424px;
+  height: 368px;
   position: absolute;
   bottom: 140px;
   left: 50%;
@@ -102,7 +130,7 @@ body {
   transition: 0.2s;
 }
 
-.yardAllSide .homeYard .yardHomeDoor.openDoorActive {
+.yardAllSide.openDoorActive .homeYard .yardHomeDoor {
   opacity: 1;
   cursor: pointer;
   box-shadow: 0 0 70px 50px #5fa88d, inset 0 0 50px 10px #5fa88d;
@@ -115,7 +143,7 @@ body {
 }
 
 .yardAllSide > .yardBottom {
-  background: url(../img/yardBottom.jpeg) 0 / 500px;
+  background: url(../img/yardBottom2.jpeg) 0 / 600px;
   transform: rotateX(-90deg) translateZ(700px);
 }
 
@@ -135,12 +163,78 @@ body {
   transform: rotateY(-90deg) translateZ(850px);
 }
 
-/* ---------- 3D style Room ---------- */
+/* ---------- 3D style Garage ---------- */
+
+
+.stage3Dgarage {
+  width: 800px;
+  height: 800px;
+  perspective: 500px;
+  transform-style: preserve-3d;
+  margin: auto;
+}
+
+.allSideGarage {
+  width: 800px;
+  height: 800px;
+  margin: auto;
+  transform-style: preserve-3d;
+  transform: translateZ(170px);
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  transition: 0.7s;
+position: relative;
+}
+
+
+.allSideGarage > div {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  transform-origin: center;
+}
+
+.allSideGarage > .carGarage{
+  width: 700px;
+  height: 700px;
+  transform: translateZ(-220px);
+  background: url(../img/car1.png) no-repeat 50% 100% / 100%;
+} 
+
+.allSideGarage > .frontGarage {
+  transform: rotateY(0) translateZ(400px);
+  background: url(../img/garageWall.png) 50% / 130% 185%;
+}
+.allSideGarage > .leftGarage {
+  transform: rotateY(90deg) translateZ(400px);
+  background: url(../img/garageWall.png) 50% / 130% 185%;
+}
+.allSideGarage > .backGarage {
+  transform: rotateY(180deg) translateZ(400px);
+  background: url(../img/garageWall.png) 50% / 130% 185%;
+}
+.allSideGarage > .rightGarage {
+  transform: rotateY(-90deg) translateZ(400px);
+  background: url(../img/garageWall.png) 50% / 130% 185%;
+}
+.allSideGarage > .topGarage {
+  transform: rotateX(90deg) translateZ(400px);
+  background: url(../img/wall4.jpeg) 50% / cover;
+}
+.allSideGarage > .bottomGarage {
+  transform: rotateX(-90deg) translateZ(400px);
+  background: url(../img/wall4.jpeg) 50% / cover;
+  background-size: cover;
+}
+
+
+/* ---------- 3D style Car ---------- */
 
 .carview {
   width: 100vw;
   height: 100vh;
-  background: #ccc;
+  background: url(../img/garageBlur.png) 50% / 100% 100%;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -160,7 +254,6 @@ body {
   display: flex;
   justify-content: center;
   transform-origin: 50% 100%;
-  /* transform:translateZ(-150px); */
 }
 
 .allSideCar > div {
@@ -293,7 +386,7 @@ body {
 .allSideCar > .bottomCar {
   width: 500px;
   height: 900px;
-  background-color: #111;
+  background: url(../img/carBottom.png) no-repeat 50% / 100% 100%;
   transform: rotateX(-90deg) translateZ(400px);
 }
 

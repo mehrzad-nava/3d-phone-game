@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="style/roomStyle.css" />
   </head>
   <body>
-    <audio id="audioWalk3" src="img/walking3.mp3"></audio>
+    <audio id="audioWalk3" src="img/walking4.mp3"></audio>
     <audio id="audioWalk2" src="img/walking2.mp3"></audio>
 
     <div class="stage3DPhone not-active">
@@ -98,10 +98,11 @@
       </div>
     </div>
 
-    <div class="stage3Dyard not-active">
+    <div class="stage3Dyard">
       <div class="yardAllSide">
         <div class="yardFront"><div class="wallyard"></div></div>
         <div class="homeYard"><div class="yardHomeDoor"></div></div>
+        <div class="garageYard"><div class="yardGarageDoor"></div></div>
         <div class="yardleft"><div class="wallyard"></div></div>
         <div class="yardRight"><div class="wallyard"></div></div>
         <div class="yardBack"><div class="wallyard"></div></div>
@@ -109,7 +110,19 @@
       </div>
     </div>
 
-    <div class="carview">
+    <div class="stage3Dgarage not-active">
+      <div class="allSideGarage">
+        <div class="frontGarage"></div>
+        <div class="carGarage"></div>
+        <div class="backGarage"></div>
+        <div class="leftGarage"></div>
+        <div class="rightGarage"></div>
+        <div class="topGarage"></div>
+        <div class="bottomGarage"></div>
+      </div>
+    </div>
+
+    <div class="carview not-active">
       <div class="stage3Dcar">
         <div class="allSideCar">
           <div class="frontCar">
@@ -142,7 +155,7 @@
       </div>
     </div>
 
-    <div class="rotatRemoveBtn">rotat remove</div>
+    <div class="rotatRemoveBtn">Reset Rotation</div>
 
     <script src="script/querySelect.js"></script>
     <script src="script/phoneJs.js"></script>
