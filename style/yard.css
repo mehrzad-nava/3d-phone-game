@@ -14,7 +14,7 @@
     width: 1700px;
     height: 1400px;
     margin: auto;
-    transform: translateZ(-10px) translateY(-700px);
+    transform: translateZ(340px) translateY(-700px);
     transform-style: preserve-3d;
     position: relative;
     transition: 0.7s;

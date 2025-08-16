@@ -129,7 +129,7 @@ rotatRemoveBtn.addEventListener("click", () => {
 let isWPressed = false;
 let walkInterval;
 let translateZRoom = 170;
-let translateZYard = -10;
+let translateZYard = 340;
 let walkStep = 50;
 let endWalk = false;
 let openDoor = false;
@@ -137,7 +137,6 @@ let openDoor = false;
 stopWalking = () => {
   allSideRoom.style.animation = "none";
   yardAllSide.style.animation = "none";
-  allSideGarage.style.animation = "none";
   audioWalk2.pause();
   clearInterval(walkInterval);
 };
@@ -148,6 +147,7 @@ wallkInYard = () => {
     walkInterval = setInterval(() => {
       translateZYard += walkStep + 20;
       yardAllSide.style.transform = `translateZ(${translateZYard}px) translateY(-700px)`;
+      console.log(translateZYard)
       if (translateZYard >= 540) {
         translateZYard = translateZYard;
         stopWalking();
@@ -159,15 +159,11 @@ wallkInYard = () => {
 };
 
 walkInRoom = () =>{
-  if ((!stage3Droom.classList.contains("not-active") && translateZRoom < 620)
-  || (!stage3Dgarage.classList.contains("not-active") && translateZRoom < 370)) {
+  if (!stage3Droom.classList.contains("not-active") && translateZRoom < 620) {
     allSideRoom.style.animation = "wallk 0.7s linear infinite alternate";
-    allSideGarage.style.animation = "wallk 0.7s linear infinite alternate";
     walkInterval = setInterval(() => {
-
       translateZRoom += walkStep;
       allSideRoom.style.transform = `translateZ(${translateZRoom}px)`;
-      allSideGarage.style.transform = `translateZ(${translateZRoom}px)`;
       audioWalk2.play();
       if((!stage3Droom.classList.contains("not-active") && translateZRoom >= 620)
       || !stage3Dgarage.classList.contains("not-active") && translateZRoom >= 370){
