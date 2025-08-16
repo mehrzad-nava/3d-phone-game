@@ -74,7 +74,6 @@ let rotatX = 0;
 
 document.addEventListener("mousedown", (e) => {
   if (!e.target.closest(".allSideOfPhone")) {
-    console.log('5')
     if (!stage3DPhone.classList.contains("not-active")
     || !carview.classList.contains("not-active")){mousedown = true;}
     musePageY = e.clientY;
@@ -204,6 +203,7 @@ yardHomeDoor.addEventListener("click", () => {
   if (openDoor == true) {
     stage3Dyard.classList.add("not-active");
     stage3Droom.classList.remove("not-active");
+    cssStyle.href = "style/room.css"
   }
 });
 
@@ -211,6 +211,7 @@ yardGarageDoor.addEventListener("click", () => {
   if (openDoor == true) {
     stage3Dyard.classList.add("not-active");
     stage3Dgarage.classList.remove("not-active");
+    cssStyle.href = "style/garage.css"
   }
 });
 
@@ -218,10 +219,15 @@ tablPhone.addEventListener("click", () => {
   if (endWalk == true) {
     stage3Droom.classList.add("not-active");
     stage3DPhone.classList.remove("not-active");
+    cssStyle.href = "style/phone.css"
   }
 });
 
+console.log('6')
+
 carGarage.addEventListener("click", () => {
+  console.log('1')
     stage3Dgarage.classList.add("not-active");
     carview.classList.remove("not-active");
+    cssStyle.href = "style/car3D.css"
 });

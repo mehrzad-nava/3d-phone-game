@@ -1,0 +1,415 @@
+
+
+
+
+
+
+/* ---------- 3D style Phone ---------- */
+
+.stage3DPhone {
+  width: 100vw;
+  height: 100vh;
+  background: url(../img/wall5.jpeg) 50% / cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1500px;
+}
+
+.allSideOfPhone {
+  width: 395px;
+  height: 835px;
+  position: relative;
+  border-radius: 20px;
+  transform-style: preserve-3d;
+}
+
+.allSideOfPhone > div {
+  position: absolute;
+  top: 0;
+  left: 0;
+  backface-visibility: hidden;
+}
+
+.phoneFront {
+  width: 100%;
+  height: 100%;
+  background-color: #232323;
+  overflow: hidden;
+  user-select: none;
+  margin: auto;
+  border-radius: 10px;
+}
+
+.phoneLeftSide,
+.phoneRightSide {
+  height: 100%;
+  width: 35px;
+  background-color: #232323;
+  background: url(../img/Screenshot_20250802_162933_Gallery.jpg) no-repeat 50% /
+    110% 110%;
+}
+
+.phoneBackSide {
+  width: 100%;
+  height: 100%;
+  background: url(../img/backside.jpg) no-repeat 50% / cover;
+  border-radius: 10px;
+}
+
+.phoneTopSide,
+.phoneBottomSide {
+  width: 100%;
+  height: 35px;
+  background-color: #7d7483;
+}
+
+.allSideOfPhone > .phoneFront {
+  transform: rotateY(0) translateZ(17.5px);
+}
+.allSideOfPhone > .phoneBackSide {
+  transform: rotateY(180deg) translateZ(17.5px);
+}
+.allSideOfPhone > .phoneLeftSide {
+  transform: rotateY(-90deg) translateZ(17.5px);
+}
+.allSideOfPhone > .phoneRightSide {
+  transform: rotateY(90deg) translateZ(377.5px);
+}
+.allSideOfPhone > .phoneTopSide {
+  transform: rotateX(90deg) translateZ(17.5px);
+}
+.allSideOfPhone > .phoneBottomSide {
+  transform: rotateX(-90deg) translateZ(817.5px);
+}
+
+/* ---------- App Icon ---------- */
+
+.appIcone {
+  width: 60px;
+  height: 60px;
+  cursor: pointer;
+  border-radius: 20px;
+}
+
+.appIcone.flashlight {
+  background: url(../img/appIcons/flashlight.png) no-repeat 50% / 45px;
+  backdrop-filter: blur(20px) saturate(3);
+  border-radius: 50px;
+}
+
+.appIcone.fingerprint {
+  width: 60px;
+  height: 60px;
+  align-self: flex-start;
+  background: url(../img/appIcons/fingerprint.png) #fff no-repeat 50% / 40px;
+  transition: 0.2s;
+  border-radius: 50px;
+}
+
+.appIcone.fingerprint.onclick {
+  background-image: url(../img/appIcons/fingerprintGif.gif);
+}
+
+.appIcone.fingerprint:hover {
+  transform: scale(0.9);
+}
+
+.appIcone.camera {
+  background: url(../img/appIcons/camera.png) #111 no-repeat 50% / 40px;
+}
+
+.appIcone.call {
+  background: url(../img/appIcons/call.png) #111 no-repeat 50% / 50px;
+}
+
+.appIcone.gallery {
+  background: url(../img/appIcons/gallery.png) #111 no-repeat 50% / 40px;
+}
+
+.appIcone.sms {
+  background: url(../img/appIcons/sms.png) #111 no-repeat 50% / 40px;
+}
+
+/* ---------- Lock Screen ---------- */
+
+.lockScreen {
+  width: 100%;
+  height: 100%;
+  background: url(../img/Wallpaper1.jpg) no-repeat 50% / cover;
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: center;
+  /* display: none; */
+}
+
+.clockLockScreen {
+  color: #fff;
+  font-size: 70px;
+  height: fit-content;
+  white-space: nowrap;
+  overflow: hidden;
+  padding-top: 90px;
+  text-align: center;
+  text-shadow: 0 0 4px #000;
+  transition: font-size 0.5s, padding-top 0.5s;
+}
+
+.clockLockScreen.active {
+  width: 100%;
+  height: 100%;
+  font-size: 90px;
+  margin-top: 0;
+  padding-top: 350px;
+  backdrop-filter: blur(10px) saturate(2);
+}
+
+.lockScreenBottom {
+  height: 100px;
+  width: 100%;
+  align-self: end;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 10px;
+}
+
+/* ---------- Home Page ---------- */
+
+.homePage {
+  width: 100%;
+  height: 100%;
+  background: url(../img/Wallpaper3.jpg) no-repeat 50% / cover;
+  box-shadow: inset 0 0 5px #ccc;
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: center;
+  align-content: flex-end;
+  display: none;
+}
+
+.homePageBottom {
+  width: 95%;
+  height: 80px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.homeIndicator {
+  width: 100%;
+  height: 7px;
+  position: relative;
+}
+
+.homeIndicator::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40%;
+  height: 5px;
+  border-radius: 50px;
+  background: rgba(220, 220, 220, 0.7);
+  cursor: pointer;
+}
+
+/* ---------- Nav Menu ---------- */
+
+.navMenuTop {
+  width: 100%;
+  height: 835px;
+  position: absolute;
+  top: -805px;
+  left: 0;
+  transition: 0.5s;
+  display: flex;
+  justify-content: center;
+  flex-flow: row wrap-reverse;
+  align-content: flex-end;
+  padding-top: 5px;
+}
+
+.navMenuTop.active {
+  top: 0;
+  flex-flow: row wrap;
+  align-content: flex-start;
+  backdrop-filter: blur(15px);
+}
+
+.navMenuTop .topNav {
+  /* border: 1px solid red; */
+  width: 95%;
+  height: 25px;
+  display: flex;
+  cursor: grab;
+  justify-content: end;
+  align-items: center;
+  color: #fff;
+}
+
+.navMenuTop .topNav .navTopItems {
+  width: 30px;
+  height: 100%;
+}
+
+.navMenuTop .topNav .clock {
+  font-size: 20px;
+  margin-right: auto;
+}
+
+.navMenuTop .topNav .wifi {
+  background: url(../img/appIcons/wifi.png) no-repeat 50% / 20px;
+}
+
+.navMenuTop .topNav .Antenna {
+  background: url(../img/appIcons/signal.png) no-repeat 50% / 20px;
+}
+
+.navMenuTop .topNav .Charging {
+  width: 45px;
+  height: 20px;
+  color: #000;
+  font-weight: bold;
+  background-color: #bbb;
+  border-radius: 50px;
+  text-align: center;
+  line-height: 20px;
+  font-size: 13px;
+  position: relative;
+  overflow: hidden;
+}
+
+.navMenuTop .topNav .Charging::before {
+  content: "";
+  position: absolute;
+  width: 63%;
+  background-color: #fff;
+  height: 100%;
+  left: 0;
+}
+
+.navMenuTop .topNav .Charging > span {
+  position: relative;
+  z-index: 2;
+}
+
+.navMenuTop .BottomNav {
+  width: 95%;
+  height: calc(100% - 50px);
+  opacity: 0;
+  transition: 1s;
+  display: flex;
+  justify-content: space-between;
+  flex-flow: row wrap;
+  align-content: flex-start;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 10px;
+}
+
+.navMenuTop.active .BottomNav {
+  opacity: 1;
+}
+
+.navMenuTop.active .BottomNav > li {
+  min-height: 70px;
+  background-color: rgba(3, 3, 3, 0.2);
+  border-radius: 50px;
+}
+
+.navMenuTop .BottomNav .topNI {
+  width: 45%;
+  display: flex;
+  align-items: center;
+  padding: 0 5px;
+  text-indent: 8px;
+  color: #fff;
+}
+
+.navMenuTop .BottomNav .containerItems {
+  width: 100%;
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 5px;
+}
+
+.navMenuTop .BottomNav .containerRange {
+  width: 100%;
+  height: 200px;
+  padding: 30px 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: center;
+  align-content: space-around;
+  gap: 10px;
+}
+
+.navMenuTop .BottomNav .containerRange .rangeNav {
+  height: 50px;
+  width: 75%;
+  background-color: #333;
+  border-radius: 50px;
+  position: relative;
+  overflow: hidden;
+  cursor: grab;
+}
+
+.navMenuTop .BottomNav .containerRange .rangeNav .Percentage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 90%;
+  background-color: #fff;
+}
+
+.navMenuTop .BottomNav .containerRange .audioRange .Percentage {
+  width: 70%;
+}
+
+/* ---------- Nav Menu Items Icone---------- */
+
+.navbarItems {
+  width: 50px;
+  height: 50px;
+  background-color: #fff;
+  border-radius: 50px;
+  cursor: pointer;
+}
+
+.navbarItems.wifi {
+  background: url(../img/appIcons/wifi2.png) rgba(5, 5, 5, 0.2) no-repeat 50% /
+    30px;
+}
+.navbarItems.Bluetooth {
+  background: url(../img/appIcons/bluetooth.png) rgba(5, 5, 5, 0.2) no-repeat
+    50% / 30px;
+}
+.navbarItems.screenShot {
+  background: url(../img/appIcons/screenshot.png) rgba(5, 5, 5, 0.2) no-repeat
+    50% / 30px;
+}
+.navbarItems.mobileNet {
+  background: url(../img/appIcons/transfer.png) rgba(5, 5, 5, 0.2) no-repeat 50% /
+    30px;
+}
+.navbarItems.flashlight {
+  background: url(../img/appIcons/flashlight2.png) rgba(5, 5, 5, 0.2) no-repeat
+    50% / 30px;
+}
+.navbarItems.airplaneMode {
+  background: url(../img/appIcons/plane.png) rgba(5, 5, 5, 0.2) no-repeat 50% /
+    30px;
+}
+.navbarItems.darckModeNavBtn {
+  background: url(../img/appIcons/moon.png) rgba(5, 5, 5, 0.2) no-repeat 50% /
+    30px;
+}
+.navbarItems.silentNavBtn {
+  background: url(../img/appIcons/silent.png) rgba(5, 5, 5, 0.2) no-repeat 50% /
+    25px;
+}
