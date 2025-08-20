@@ -7,18 +7,34 @@ navMenuTop.addEventListener("click", (e) => {
     navMenuTop.classList.add("active");
     navTop = true;
   } else if (navTop == true && !e.target.closest(".navMenuTop > ul > li")) {
-    console.log("1");
     navMenuTop.classList.remove("active");
     navTop = false;
   }
 });
 
+// nav items click 
+
+let navTopPhoneItems = false
+
+navbarItems.forEach((el)=>{
+  el.addEventListener('click', ()=>{
+    if(!navTopPhoneItems){
+      el.style.backgroundColor = 'rgba(225,225,225,0.7)';
+      navTopPhoneItems = true
+    }
+    else{
+      el.style.backgroundColor = 'rgba(5, 5, 5, 0.2)'
+      navTopPhoneItems = false
+    }
+  })
+})
+
 // nav range settings
 
 // display change
 
-DisplayElemnt = (elemtName, display) => {
-  elemtName.style.display = display;
+DisplayElemnt = (elemntName, display) => {
+  elemntName.style.display = display;
 };
 
 // lock screen clock time
@@ -65,64 +81,64 @@ fingerprintLockScreen.addEventListener("click", () => {
 
 // 3D rotat
 
-let musePageY;
-let musePageX;
-let sensitviti = 0.01;
-let mousedown = false;
-let rotatY = 0;
-let rotatX = 0;
+// let musePageY;
+// let musePageX;
+// let sensitviti = 0.01;
+// let mousedown = false;
+// let rotatY = 0;
+// let rotatX = 0;
 
-document.addEventListener("mousedown", (e) => {
-  if (!e.target.closest(".allSideOfPhone")) {
-    if (!stage3DPhone.classList.contains("not-active")
-    || !carview.classList.contains("not-active")){mousedown = true;}
-    musePageY = e.clientY;
-    musePageX = e.clientX;
-  }
-});
+// document.addEventListener("mousedown", (e) => {
+//   if (!e.target.closest(".allSideOfPhone")) {
+//     if (!stage3DPhone.classList.contains("not-active")
+//     || !carview.classList.contains("not-active")){mousedown = true;}
+//     musePageY = e.clientY;
+//     musePageX = e.clientX;
+//   }
+// });
 
-document.addEventListener("mouseup", (e) => {
-  mousedown = false;
-});
+// document.addEventListener("mouseup", (e) => {
+//   mousedown = false;
+// });
 
-document.addEventListener("mousemove", (e) => {
-  if (mousedown == true) {
-    setTimeout(() => {
-      rotatRemoveBtn.style.left = "100px";
-    }, 1000);
+// document.addEventListener("mousemove", (e) => {
+//   if (mousedown == true) {
+//     setTimeout(() => {
+//       rotatRemoveBtn.style.left = "100px";
+//     }, 1000);
 
-    deltaX = e.clientX - musePageX;
-    deltaY = e.clientY - musePageY;
+//     deltaX = e.clientX - musePageX;
+//     deltaY = e.clientY - musePageY;
 
-    rotatY += deltaX * sensitviti;
-    rotatX -= deltaY * sensitviti;
+//     rotatY += deltaX * sensitviti;
+//     rotatX -= deltaY * sensitviti;
 
-    if(!stage3DPhone.classList.contains("not-active")){
-      allSideOfPhone.style.transform = `rotateY(${rotatY}deg) rotateX(${rotatX}deg)`;
-    }
-    if(!carview.classList.contains("not-active")){
-      allSideCar.style.transform = `rotateY(${rotatY}deg) rotateX(${rotatX}deg)`;
-    }
+//     if(!stage3DPhone.classList.contains("not-active")){
+//       allSideOfPhone.style.transform = `rotateY(${rotatY}deg) rotateX(${rotatX}deg)`;
+//     }
+//     if(!carview.classList.contains("not-active")){
+//       allSideCar.style.transform = `rotateY(${rotatY}deg) rotateX(${rotatX}deg)`;
+//     }
 
     
-  }
-});
+//   }
+// });
 
-rotatRemoveBtn.addEventListener("click", () => {
-  rotatY = 0;
-  rotatX = 0;
-  allSideOfPhone.style.transition = "0.8s";
-  allSideOfPhone.style.transform = `rotateY(${rotatY}deg) rotateX(${rotatX}deg)`;
-  allSideCar.style.transition = " 0.8s";
-  allSideCar.style.transform = `rotateY(${rotatY}deg) rotateX(${rotatX}deg)`;
-  setTimeout(() => {
-    allSideOfPhone.style.transition = "none";
-    allSideCar.style.transition = "none";
-  }, 800);
-  setTimeout(() => {
-    rotatRemoveBtn.style.left = "-200px";
-  }, 800);
-});
+// rotatRemoveBtn.addEventListener("click", () => {
+//   rotatY = 0;
+//   rotatX = 0;
+//   allSideOfPhone.style.transition = "0.8s";
+//   allSideOfPhone.style.transform = `rotateY(${rotatY}deg) rotateX(${rotatX}deg)`;
+//   allSideCar.style.transition = " 0.8s";
+//   allSideCar.style.transform = `rotateY(${rotatY}deg) rotateX(${rotatX}deg)`;
+//   setTimeout(() => {
+//     allSideOfPhone.style.transition = "none";
+//     allSideCar.style.transition = "none";
+//   }, 800);
+//   setTimeout(() => {
+//     rotatRemoveBtn.style.left = "-200px";
+//   }, 800);
+// });
 
 // camera move with W key || walk
 
@@ -147,7 +163,6 @@ wallkInYard = () => {
     walkInterval = setInterval(() => {
       translateZYard += walkStep + 20;
       yardAllSide.style.transform = `translateZ(${translateZYard}px) translateY(-700px)`;
-      console.log(translateZYard)
       if (translateZYard >= 540) {
         translateZYard = translateZYard;
         stopWalking();
@@ -159,14 +174,14 @@ wallkInYard = () => {
 };
 
 walkInRoom = () =>{
-  if (!stage3Droom.classList.contains("not-active") && translateZRoom < 620) {
+  if (!stage3Droom.classList.contains("not-active") && translateZRoom < 470) {
     allSideRoom.style.animation = "wallk 0.7s linear infinite alternate";
     walkInterval = setInterval(() => {
       translateZRoom += walkStep;
       allSideRoom.style.transform = `translateZ(${translateZRoom}px)`;
       audioWalk2.play();
-      if((!stage3Droom.classList.contains("not-active") && translateZRoom >= 620)
-      || !stage3Dgarage.classList.contains("not-active") && translateZRoom >= 370){
+      console.log(translateZRoom)
+      if(!stage3Droom.classList.contains("not-active") && translateZRoom >= 470){
         translateZRoom = translateZRoom;
         stopWalking();
         endWalk = true
@@ -179,7 +194,6 @@ document.addEventListener("keydown", (e) => {
   if ((e.key === "w" || e.key === "W") && !isWPressed) {
     isWPressed = true;
     if (isWPressed == true) {
-      console.log('1')
       wallkInYard();
       walkInRoom()
     }
@@ -219,10 +233,7 @@ tablPhone.addEventListener("click", () => {
   }
 });
 
-console.log('6')
-
 carGarage.addEventListener("click", () => {
-  console.log('1')
     stage3Dgarage.classList.add("not-active");
     carview.classList.remove("not-active");
     cssStyle.href = "style/car3D.css"

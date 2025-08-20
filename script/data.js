@@ -1,7 +1,11 @@
 const stage3Dyard = document.querySelector(".stage3Dyard");
 const yardAllSide = document.querySelector(".stage3Dyard .yardAllSide");
-const yardHomeDoor = document.querySelector(".yardAllSide .homeYard .yardHomeDoor");
-const yardGarageDoor = document.querySelector(".yardAllSide .garageYard .yardGarageDoor");
+const yardHomeDoor = document.querySelector(
+  ".yardAllSide .homeYard .yardHomeDoor"
+);
+const yardGarageDoor = document.querySelector(
+  ".yardAllSide .garageYard .yardGarageDoor"
+);
 
 const stage3Dgarage = document.querySelector(".stage3Dgarage");
 const allSideGarage = document.querySelector(".allSideGarage");
@@ -31,6 +35,7 @@ const homePage = document.querySelector(".homePage");
 const navMenuTop = document.querySelector(".navMenuTop");
 const topNav = document.querySelector(".navMenuTop .topNav");
 const topNavClockItem = document.querySelector(".navMenuTop .topNav .clock");
+const navbarItems = document.querySelectorAll(".BottomNav .navbarItems");
 const rangeNav = document.querySelectorAll(
   ".navMenuTop .BottomNav .containerRange .rangeNav"
 );
