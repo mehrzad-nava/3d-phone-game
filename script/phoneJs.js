@@ -1,3 +1,87 @@
+// camera btn change
+
+changeCamModeBtn = (x, num) => {
+  for (let i = 0; i < cameraTextBtn.length; i++) {
+    cameraTextBtn[i].classList.remove("selected");
+  }
+  cameraTextBtn[num].classList.add("selected");
+  containerTextBtn.style.left = x + "px";
+};
+
+// camera video
+
+// async function startCamera(){
+//   try{
+//     const stream = await navigator.mediaDevices.getUserMedia({video:true})
+
+//     document.getElementById('cameraVideo').srcObject = stream;
+//   }catch(err){
+//     console.error("دسترسی به دوربین رد شد :" , err)
+//   }
+// }
+
+// startCamera()
+
+// sms el
+
+for (i = 0; i < 50; i++) {
+  let messege = document.createElement("div");
+  messege.classList.add("messege");
+  let profMas = document.createElement("div");
+  profMas.classList.add("profMas");
+  let textMas = document.createElement("div");
+  textMas.classList.add("textMas");
+  let span = document.createElement("span");
+
+  textMas.innerText = `دوسته اجتماعی ${i + 1}`;
+  span.innerText = "hello";
+
+  smsItemContainer.appendChild(messege);
+  messege.appendChild(profMas);
+  messege.appendChild(textMas);
+  textMas.appendChild(span);
+}
+
+smsItemContainer.addEventListener("scroll", () => {
+  let scrollY = smsItemContainer.scrollTop;
+  if (scrollY > 60) {
+    smsAppPhone.classList.add("scroll");
+  } else {
+    smsAppPhone.classList.remove("scroll");
+  }
+});
+
+// Sms Search
+
+smsSearch.addEventListener("click", () => {
+  smsInputSearch.classList.add("searchActive");
+});
+
+backSearchSmsBtn.addEventListener("click", () => {
+  smsInputSearch.classList.remove("searchActive");
+});
+
+// appIcone click
+
+appOpeningAndClose = (el, contain, appName) => {
+  if (el.classList.contains(`${contain}`)) {
+    if (el.classList.contains(`${contain}`)) {
+      appName.style.display = "block";
+    }
+    homeIndicator.onclick = () => {
+      appName.style.display = "none";
+      console.log("1");
+    };
+  }
+};
+
+appIcone.forEach((el) => {
+  el.addEventListener("click", () => {
+    appOpeningAndClose(el, "sms", smsAppPhone);
+    appOpeningAndClose(el, "camera", cameraAppPhone);
+  });
+});
+
 // top nav bar in phone
 
 let navTop = false;
@@ -12,24 +96,62 @@ navMenuTop.addEventListener("click", (e) => {
   }
 });
 
-// nav items click 
+// nav items click
 
-let navTopPhoneItems = false
-
-navbarItems.forEach((el)=>{
-  el.addEventListener('click', ()=>{
-    if(!navTopPhoneItems){
-      el.style.backgroundColor = 'rgba(225,225,225,0.7)';
-      navTopPhoneItems = true
+navbarItems.forEach((el) => {
+  el.addEventListener("click", () => {
+    if (!el.classList.contains("activeClick")) {
+      el.classList.add("activeClick");
+    } else {
+      el.classList.remove("activeClick");
     }
-    else{
-      el.style.backgroundColor = 'rgba(5, 5, 5, 0.2)'
-      navTopPhoneItems = false
-    }
-  })
-})
+  });
+});
 
 // nav range settings
+
+let mouseDownRange = false;
+let startRagne;
+let moveRange;
+let widthRange;
+
+rangeNav.forEach((el) => {
+  el.addEventListener("mousedown", (e) => {
+    startRagne = e.clientX;
+    mouseDownRange = true;
+  });
+});
+
+rangeNav.forEach((el, elNum) => {
+  el.addEventListener("mousemove", (e) => {
+    if (mouseDownRange) {
+      widthRange =
+        (rangeNavPercentage[elNum].offsetWidth / el.offsetWidth) * 100;
+      moveRange = (e.clientX - startRagne) * 0.02;
+      widthRange = widthRange + moveRange;
+
+      if (widthRange > 0 && widthRange < 100) {
+        rangeNavPercentage[elNum].style.width = `${widthRange}%`;
+
+        if (elNum == 0 && widthRange > 40) {
+          phoneFront.style.filter = `brightness(${widthRange}%)`;
+        }
+      }
+    }
+  });
+});
+
+rangeNav.forEach((el) => {
+  el.addEventListener("mouseup", () => {
+    mouseDownRange = false;
+  });
+});
+
+rangeNav.forEach((el) => {
+  el.addEventListener("mouseleave", () => {
+    mouseDownRange = false;
+  });
+});
 
 // display change
 
@@ -120,7 +242,6 @@ fingerprintLockScreen.addEventListener("click", () => {
 //       allSideCar.style.transform = `rotateY(${rotatY}deg) rotateX(${rotatX}deg)`;
 //     }
 
-    
 //   }
 // });
 
@@ -173,29 +294,31 @@ wallkInYard = () => {
   }
 };
 
-walkInRoom = () =>{
+walkInRoom = () => {
   if (!stage3Droom.classList.contains("not-active") && translateZRoom < 470) {
     allSideRoom.style.animation = "wallk 0.7s linear infinite alternate";
     walkInterval = setInterval(() => {
       translateZRoom += walkStep;
       allSideRoom.style.transform = `translateZ(${translateZRoom}px)`;
       audioWalk2.play();
-      console.log(translateZRoom)
-      if(!stage3Droom.classList.contains("not-active") && translateZRoom >= 470){
+      if (
+        !stage3Droom.classList.contains("not-active") &&
+        translateZRoom >= 470
+      ) {
         translateZRoom = translateZRoom;
         stopWalking();
-        endWalk = true
+        endWalk = true;
       }
     }, 700);
   }
-}
+};
 
 document.addEventListener("keydown", (e) => {
   if ((e.key === "w" || e.key === "W") && !isWPressed) {
     isWPressed = true;
     if (isWPressed == true) {
       wallkInYard();
-      walkInRoom()
+      walkInRoom();
     }
   }
 });
@@ -213,7 +336,7 @@ yardHomeDoor.addEventListener("click", () => {
   if (openDoor == true) {
     stage3Dyard.classList.add("not-active");
     stage3Droom.classList.remove("not-active");
-    cssStyle.href = "style/room.css"
+    cssStyle.href = "style/room.css";
   }
 });
 
@@ -221,7 +344,7 @@ yardGarageDoor.addEventListener("click", () => {
   if (openDoor == true) {
     stage3Dyard.classList.add("not-active");
     stage3Dgarage.classList.remove("not-active");
-    cssStyle.href = "style/garage.css"
+    cssStyle.href = "style/garage.css";
   }
 });
 
@@ -229,12 +352,12 @@ tablPhone.addEventListener("click", () => {
   if (endWalk == true) {
     stage3Droom.classList.add("not-active");
     stage3DPhone.classList.remove("not-active");
-    cssStyle.href = "style/phone.css"
+    cssStyle.href = "style/phone.css";
   }
 });
 
 carGarage.addEventListener("click", () => {
-    stage3Dgarage.classList.add("not-active");
-    carview.classList.remove("not-active");
-    cssStyle.href = "style/car3D.css"
+  stage3Dgarage.classList.add("not-active");
+  carview.classList.remove("not-active");
+  cssStyle.href = "style/car3D.css";
 });

@@ -32,6 +32,8 @@ const fingerprintLockScreen = document.querySelector(
 );
 
 const homePage = document.querySelector(".homePage");
+const homeIndicator = document.querySelector(".homeIndicator");
+const appIcone = document.querySelectorAll(".appIcone");
 const navMenuTop = document.querySelector(".navMenuTop");
 const topNav = document.querySelector(".navMenuTop .topNav");
 const topNavClockItem = document.querySelector(".navMenuTop .topNav .clock");
@@ -42,5 +44,17 @@ const rangeNav = document.querySelectorAll(
 const rangeNavPercentage = document.querySelectorAll(
   ".navMenuTop .BottomNav .containerRange .rangeNav .Percentage"
 );
+
+const cameraAppPhone = document.querySelector(".cameraAppPhone")
+const containerTextBtn = document.querySelector(".cameraAppPhone .bottom")
+const cameraTextBtn = document.querySelectorAll(".cameraAppPhone .bottom span")
+
+const smsAppPhone = document.querySelector(".smsAppPhone")
+const smsSearch = document.querySelector(".smsAppPhone .container .center .smsSearch ")
+const smsInputSearch = document.querySelector(".smsAppPhone .container .center")
+const backSearchSmsBtn = document.querySelector(".container .center > nav > .backSearchSmsBtn")
+const smsItemContainer = document.querySelector(".smsAppPhone .container .main .mainItemContainer ");
+
+
 
 const rotatRemoveBtn = document.querySelector(".rotatRemoveBtn");

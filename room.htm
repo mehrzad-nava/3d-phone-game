@@ -41,6 +41,45 @@
             <div class="homeIndicator"></div>
           </div>
 
+          <!-- App Phone -->
+
+          <!-- sms -->
+          <div class="appPhone smsAppPhone">
+            <div class="container">
+              <div class="top">SMS</div>
+              <div class="center">
+                <div class="text">Messages</div>
+                <div class="smsSearch"></div>
+                <div class="smsAccount"></div>
+                <nav>
+                  <span class="backSearchSmsBtn"></span>
+                  <input type="search" placeholder="search" />
+                </nav>
+              </div>
+              <div class="main">
+                <div class="mainItemContainer"></div>
+              </div>
+            </div>
+          </div>
+          <div class="appPhone cameraAppPhone">
+            <div class="cam">
+              <video id="cameraVideo" autoplay playsinline></video>
+            </div>
+            <div class="buttonsCam">
+              <div class="top">
+                <div class="camGalery"></div>
+                <input type="button" class="shotBtn" />
+                <input type="button" class="changeCam" />
+              </div>
+              <div class="bottom">
+                <span class="selected" onclick="changeCamModeBtn(40 , 0)"
+                  >PHOTO</span
+                >
+                <span onclick="changeCamModeBtn(0 , 1)">VIDEO</span>
+                <span onclick="changeCamModeBtn(-44 , 2)">MORE</span>
+              </div>
+            </div>
+          </div>
           <!-- Top Nav -->
           <nav class="navMenuTop">
             <ul class="topNav">
@@ -77,6 +116,7 @@
             </ul>
           </nav>
         </div>
+
         <div class="phoneLeftSide"></div>
         <div class="phoneRightSide"></div>
         <div class="phoneBackSide"></div>
@@ -133,7 +173,7 @@
           </div>
           <div class="backCar">
             <div class="carLight"></div>
-            <div class="carLight"></div>  
+            <div class="carLight"></div>
             <div class="separ"></div>
           </div>
           <div class="leftCar">
