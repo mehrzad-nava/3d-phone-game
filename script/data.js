@@ -45,16 +45,66 @@ const rangeNavPercentage = document.querySelectorAll(
   ".navMenuTop .BottomNav .containerRange .rangeNav .Percentage"
 );
 
-const cameraAppPhone = document.querySelector(".cameraAppPhone")
-const containerTextBtn = document.querySelector(".cameraAppPhone .bottom")
-const cameraTextBtn = document.querySelectorAll(".cameraAppPhone .bottom span")
+const cameraAppPhone = document.querySelector(".cameraAppPhone");
+const containerTextBtn = document.querySelector(".cameraAppPhone .bottom");
+const cameraTextBtn = document.querySelectorAll(".cameraAppPhone .bottom span");
 
-const smsAppPhone = document.querySelector(".smsAppPhone")
-const smsSearch = document.querySelector(".smsAppPhone .container .center .smsSearch ")
-const smsInputSearch = document.querySelector(".smsAppPhone .container .center")
-const backSearchSmsBtn = document.querySelector(".container .center > nav > .backSearchSmsBtn")
-const smsItemContainer = document.querySelector(".smsAppPhone .container .main .mainItemContainer ");
+const smsAppPhone = document.querySelector(".smsAppPhone");
+const smsSearch = document.querySelector(
+  ".smsAppPhone .container .center .smsSearch "
+);
+const smsInputSearch = document.querySelector(
+  ".smsAppPhone .container .center"
+);
+const backSearchSmsBtn = document.querySelector(
+  ".container .center > nav > .backSearchSmsBtn"
+);
+const smsItemContainer = document.querySelector(
+  ".smsAppPhone .container .main .mainItemContainer "
+);
 
+const callAppPhone = document.querySelector(".callAppPhone");
+const showNumberCall = document.querySelector(".showNumberCall");
 
+const galleryAppPhone = document.querySelector(".galleryAppPhone");
+const imageContainer = document.querySelector(
+  ".galleryAppPhone .mainGal .imageContainer"
+);
+const galContainer = document.querySelector(
+  ".galleryAppPhone .mainGal .imageContainer .galContainer"
+);
+const galTextH3 = document.querySelector(
+  ".galleryAppPhone .mainGal .imageContainer .top .text h3"
+);
+const galTextspan = document.querySelector(
+  ".galleryAppPhone .mainGal .imageContainer .top .text span"
+);
+const galBackBtn = document.querySelector(
+  ".galleryAppPhone .mainGal .imageContainer .top .back"
+);
+const cameraAndLikeImg = document.querySelectorAll(
+  ".galleryAppPhone .mainGal .cameraAndLikeImg"
+);
 
 const rotatRemoveBtn = document.querySelector(".rotatRemoveBtn");
+
+const galleryImg = [
+  { id: 1, address: "img/gallery/01.jpg", like: false },
+  { id: 2, address: "img/gallery/02.JPEG", like: true },
+  { id: 3, address: "img/gallery/03.jpg", like: true },
+  { id: 4, address: "img/gallery/04.jpg", like: false },
+  { id: 5, address: "img/gallery/05.JPEG", like: false },
+  { id: 6, address: "img/gallery/06.jpg", like: false },
+  { id: 7, address: "img/gallery/07.jpg", like: true },
+  { id: 8, address: "img/gallery/08.jpg", like: false },
+  { id: 9, address: "img/gallery/09.jpg", like: false },
+  { id: 10, address: "img/gallery/10.jpg", like: false },
+  { id: 11, address: "img/gallery/11.jpg", like: true },
+  { id: 12, address: "img/gallery/12.jpg", like: true },
+  { id: 13, address: "img/gallery/13.jpg", like: false },
+  { id: 14, address: "img/gallery/14.jpg", like: false },
+  { id: 15, address: "img/gallery/15.jpg", like: true },
+  { id: 16, address: "img/gallery/16.jpg", like: false },
+  { id: 17, address: "img/gallery/17.jpg", like: true },
+  { id: 18, address: "img/gallery/18.jpg", like: false },
+];

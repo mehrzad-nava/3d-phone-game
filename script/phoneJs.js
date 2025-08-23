@@ -1,3 +1,40 @@
+// gallery
+
+for (let i = 0; i < galleryImg.length; i++) {
+  let images = document.createElement("div");
+  images.classList.add("images");
+  let img = document.createElement("img");
+  img.src = galleryImg[i].address;
+  galContainer.appendChild(images);
+  images.appendChild(img);
+}
+
+cameraAndLikeImg.forEach((el, num) => {
+  el.addEventListener("click", () => {
+    imageContainer.style.display = "flex";
+    galTextspan.innerText = `${galleryImg.length} images`;
+    if (num == 0) galTextH3.innerText = "Camera";
+    else galTextH3.innerText = "Like";
+  });
+});
+
+galBackBtn.addEventListener("click", () => {
+  imageContainer.style.display = "none";
+});
+// call
+
+callNumber = (x) => {
+  showNumberCall.value += x;
+};
+
+callDelet = () => {
+  showNumberCall.value = showNumberCall.value.slice(0, -1);
+};
+
+callAllDelet = () => {
+  showNumberCall.value = "";
+};
+
 // camera btn change
 
 changeCamModeBtn = (x, num) => {
@@ -10,17 +47,17 @@ changeCamModeBtn = (x, num) => {
 
 // camera video
 
-// async function startCamera(){
-//   try{
-//     const stream = await navigator.mediaDevices.getUserMedia({video:true})
+async function startCamera() {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: true });
 
-//     document.getElementById('cameraVideo').srcObject = stream;
-//   }catch(err){
-//     console.error("دسترسی به دوربین رد شد :" , err)
-//   }
-// }
+    document.getElementById("cameraVideo").srcObject = stream;
+  } catch (err) {
+    console.error("دسترسی به دوربین رد شد :", err);
+  }
+}
 
-// startCamera()
+startCamera();
 
 // sms el
 
@@ -63,22 +100,28 @@ backSearchSmsBtn.addEventListener("click", () => {
 
 // appIcone click
 
-appOpeningAndClose = (el, contain, appName) => {
+appOpeningAndClose = (el, contain, appName, display) => {
   if (el.classList.contains(`${contain}`)) {
-    if (el.classList.contains(`${contain}`)) {
-      appName.style.display = "block";
-    }
+    appName.style.display = `${display}`;
+    appName.style.animation = "openApp 0.2s linear";
+    setTimeout(() => {
+      appName.style.animation = "none";
+    }, 200);
     homeIndicator.onclick = () => {
-      appName.style.display = "none";
-      console.log("1");
+      appName.style.animation = "openApp 0.2s linear reverse";
+      setTimeout(() => {
+        appName.style.display = "none";
+      }, 100);
     };
   }
 };
 
 appIcone.forEach((el) => {
   el.addEventListener("click", () => {
-    appOpeningAndClose(el, "sms", smsAppPhone);
-    appOpeningAndClose(el, "camera", cameraAppPhone);
+    appOpeningAndClose(el, "sms", smsAppPhone, "block");
+    appOpeningAndClose(el, "camera", cameraAppPhone, "block");
+    appOpeningAndClose(el, "call", callAppPhone, "flex");
+    appOpeningAndClose(el, "gallery", galleryAppPhone, "block");
   });
 });
 

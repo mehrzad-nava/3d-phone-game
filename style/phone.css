@@ -228,6 +228,7 @@
   flex-flow: row wrap;
   align-content: flex-start;
   backdrop-filter: blur(15px);
+  background-color: rgba(4, 4, 4, 0.2);
 }
 
 .navMenuTop .topNav {
@@ -425,12 +426,210 @@
   left: 0;
   padding-top: 30px;
   box-sizing: border-box;
+  overflow: hidden;
   display: none;
+  /* animation: openApp 0.5s reverse ; */
+}
+
+/* ---------- GALLERY ---------- */
+
+.galleryAppPhone > div {
+  width: 100%;
+  display: flex;
+  color: #fff;
+}
+
+.galleryAppPhone .topGal {
+  height: 40px;
+  justify-content: end;
+}
+
+.galleryAppPhone .topGal .sreachGal {
+  width: 20px;
+  height: 100%;
+  background: url(../img/appIcons/searchIcon.png) no-repeat 50% / contain;
+  margin-right: 20px;
+  cursor: pointer;
+}
+
+.galleryAppPhone .mainGal {
+  height: 550px;
+  gap: 15px;
+  justify-content: space-around;
+  flex-flow: row wrap;
+  align-content: start;
+}
+
+.galleryAppPhone .mainGal .titleGal {
+  width: 90%;
+  height: 25px;
+  font-weight: 500;
+}
+
+.galleryAppPhone .mainGal > div {
+  width: 120px;
+  height: fit-content;
+}
+
+.galleryAppPhone .mainGal .imgBack {
+  width: 100%;
+  height: 110px;
+  border-radius: 10px;
+  box-shadow: 0 0 5px #555;
+  cursor: pointer;
+}
+
+.galleryAppPhone .mainGal .cameraImgBack {
+  background: url(../img/Wallpaper1.jpg) no-repeat 50% / cover;
+}
+
+.galleryAppPhone .mainGal .likeImgBack {
+  background: url(../img/Wallpaper4.jpg) no-repeat 50% / cover;
+}
+
+.galleryAppPhone .mainGal > div > h5 {
+  height: 25px;
+  text-align: center;
+  line-height: 25px;
+}
+
+.galleryAppPhone .mainGal .imageContainer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background-color: #222;
+  width: 100%;
+  height: calc(100% - 30px);
+  flex-wrap: wrap;
+  gap: 20px;
+  align-content: start;
+  display: none;
+}
+
+.galleryAppPhone .mainGal .imageContainer .top {
+  width: 100%;
+  height: 60px;
+  display: flex;
+  gap: 5px;
+}
+
+.galleryAppPhone .mainGal .imageContainer .top .back {
+  width: 40px;
+  height: 50px;
+  background: url(../img/appIcons/leftMenu2.png) no-repeat 50% / 40%;
+  cursor: pointer;
+}
+
+.galleryAppPhone .mainGal .imageContainer .top .text {
+  margin-top: 5px;
+}
+
+.galleryAppPhone .mainGal .imageContainer .top .text span {
+  display: block;
+  color: #888;
+  font-size: 12px;
+}
+
+.galleryAppPhone .mainGal .imageContainer .galContainer {
+  width: 100%;
+  height: 560px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  align-content: start;
+  overflow-x: hidden;
+  overflow-y: scroll;
+}
+
+.galleryAppPhone .mainGal .imageContainer .images {
+  width: 80px;
+  height: 80px;
+  border-radius: 5px;
+}
+
+.galleryAppPhone .mainGal .imageContainer .images > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.galleryAppPhone .bottomGal {
+  height: 35px;
+}
+
+/* ---------- CALL ---------- */
+
+.callAppPhone {
+  flex-flow: column wrap;
+  align-items: center;
+  justify-content: end;
+  gap: 50px;
+}
+
+.showNamber {
+  width: 90%;
+  height: 70px;
+}
+
+.showNamber .showNumberCall {
+  width: 100%;
+  height: 100%;
+  background: none;
+  border: 0 none;
+  color: #fff;
+  font-weight: bold;
+  font-size: 35px;
+  text-align: center;
+}
+
+.callBtnContainer {
+  width: 90%;
+  height: 63%;
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.callBtnContainer .numBtn {
+  width: 70px;
+  height: 70px;
+  border-radius: 50px;
+  font-size: 23px;
+  font-weight: 600;
+  background: #333333;
+  color: #fff;
+  border: 0 none;
+  box-shadow: 0 0 5px #555;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.callBtnContainer .numBtn:hover {
+  font-size: 19px;
+  background-color: #444;
+}
+
+.callBtnContainer .callbtn {
+  box-shadow: none;
+  background: url(../img/appIcons/call2.png) #36b672 no-repeat 50% / 60%;
+}
+
+.callBtnContainer .callbtn:hover {
+  background-color: #36b672a3;
+  background-size: 55%;
+}
+
+.callBtnContainer .deletshow {
+  box-shadow: none;
+  background: none;
 }
 
 /* ---------- CAMERA ---------- */
 
-.cameraAppPhone .cam{
+.cameraAppPhone .cam {
   height: 80%;
   width: 100%;
   background-color: #eee;
@@ -439,78 +638,77 @@
   justify-content: center;
 }
 
-.cameraAppPhone #cameraVideo{
+.cameraAppPhone #cameraVideo {
   height: 100%;
 }
 
-.cameraAppPhone .buttonsCam{
+.cameraAppPhone .buttonsCam {
   height: 20%;
   width: 100%;
 }
-.cameraAppPhone .top{
+.cameraAppPhone .top {
   display: flex;
   align-items: center;
   justify-content: space-around;
   height: 60%;
 }
-.cameraAppPhone .camGalery{
+.cameraAppPhone .camGalery {
   width: 45px;
   height: 45px;
   background-color: red;
-  border-radius:50px;
+  border-radius: 50px;
   background: url(../img/Wallpaper4.jpg) no-repeat 50% / cover;
   cursor: pointer;
 }
 
-.cameraAppPhone .top > input{
+.cameraAppPhone .top > input {
   border: 0 none;
-  border-radius:50px;
+  border-radius: 50px;
   cursor: pointer;
 }
 
-.cameraAppPhone .shotBtn{
+.cameraAppPhone .shotBtn {
   width: 55px;
   height: 55px;
   background-color: #fff;
 }
 
-.cameraAppPhone .changeCam{
+.cameraAppPhone .changeCam {
   width: 45px;
   height: 45px;
-  background: url(../img/appIcons/change.png) rgba(225, 225, 225, 0.2) no-repeat 50% / 70%;
+  background: url(../img/appIcons/change.png) rgba(225, 225, 225, 0.2) no-repeat
+    50% / 70%;
 }
 
-.cameraAppPhone .bottom{
+.cameraAppPhone .bottom {
   width: fit-content;
   display: flex;
   gap: 10px;
   justify-content: center;
-  margin:10px auto;
+  margin: 10px auto;
   position: relative;
   left: 40px;
   transition: 0.2s;
 }
 
-.cameraAppPhone .bottom span{
+.cameraAppPhone .bottom span {
   font-size: 11px;
   color: #aaa;
   cursor: pointer;
   transition: 0.2s;
 }
 
-.cameraAppPhone .bottom span:hover{
+.cameraAppPhone .bottom span:hover {
   font-size: 13px;
 }
 
-.cameraAppPhone .bottom .selected{
+.cameraAppPhone .bottom .selected {
   font-size: 13px;
   color: #fff;
   font-weight: bold;
 }
 
-
 /* ---------- SMS ---------- */
-
 
 .smsAppPhone {
   background-color: #343433;
@@ -628,15 +826,24 @@
   overflow: hidden;
 }
 
-.container .main .mainItemContainer::-webkit-scrollbar {
+.container .main .mainItemContainer::-webkit-scrollbar,
+.galleryAppPhone .mainGal .imageContainer .galContainer::-webkit-scrollbar {
   width: 5px;
 }
 
-.container .main .mainItemContainer::-webkit-scrollbar-track {
+.container .main .mainItemContainer::-webkit-scrollbar-track,
+.galleryAppPhone
+  .mainGal
+  .imageContainer
+  .galContainer::-webkit-scrollbar-track {
   background: transparent;
 }
 
-.container .main .mainItemContainer::-webkit-scrollbar-thumb {
+.container .main .mainItemContainer::-webkit-scrollbar-thumb,
+.galleryAppPhone
+  .mainGal
+  .imageContainer
+  .galContainer::-webkit-scrollbar-thumb {
   height: 10px;
   border-radius: 50px;
   background: #777;
