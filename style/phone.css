@@ -587,7 +587,7 @@
   width: 50px;
   height: 50px;
   border-radius: 100px;
-  background: #000;
+  background: url(../img/musicPlayer/musicImg/biGharar.jpg) no-repeat 50% / cover;
 }
 
 .musicPlyerAppPhone .showBottomMusic .container .controlMusicContainer{
@@ -600,10 +600,25 @@
 .musicPlyerAppPhone .container .controlMusicContainer .musicSetBtn{
  width: 30px;
  height: 30px;
- border: 1px solid red;
  cursor: pointer;
+ background: no-repeat 50% / 80%;
 }
 
+.musicPlyerAppPhone .container .controlMusicContainer .beforeMusicBtn{
+  background-image: url(../img/appIcons/left2.png);
+}
+
+.musicPlyerAppPhone .container .controlMusicContainer .afterMusicBtn{
+  background-image: url(../img/appIcons/right2.png);
+}
+
+.musicPlyerAppPhone .container .controlMusicContainer .playAndPuseBtn{
+  background-image: url(../img/appIcons/playBtn.png);
+}
+
+.musicPlyerAppPhone .showBottomMusic.played .controlMusicContainer .playAndPuseBtn{
+  background-image: url(../img/appIcons/pauseBtn.png);
+}
 
 /* ---------- GALLERY ---------- */
 

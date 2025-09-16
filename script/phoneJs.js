@@ -16,6 +16,79 @@ backMisucBtn.addEventListener("click", () => {
   musicPlyerAppPhone.classList.remove("inMusicShow");
 });
 
+createMusicEl = (varNum) =>{
+  let musicItems = document.createElement('div')
+  musicItems.classList.add('musicItems')
+
+  let musicImage = document.createElement('div')
+  musicImage.classList.add('musicImage')
+
+  let musicName = document.createElement('div')
+  musicName.classList.add('musicName')
+
+  let nameContainer = document.createElement('div')
+
+  let singerName = document.createElement('div')
+  singerName.classList.add('singerName')
+  let imgMusic = document.createElement('img')
+
+  showMusics.appendChild(musicItems)
+    musicItems.appendChild(musicImage)
+      musicImage.appendChild(imgMusic)
+    musicItems.appendChild(nameContainer)
+      nameContainer.appendChild(musicName)
+      nameContainer.appendChild(singerName)
+
+    imgMusic.src = `img/musicPlayer/musicImg/${musicPlayerJson[varNum].musicIcone}`
+    musicName.innerText = musicPlayerJson[varNum].nameM
+    singerName.innerText = musicPlayerJson[varNum].singerN
+}
+
+SetMusicEl = () =>{
+  for(i=0 ; i < musicPlayerJson.length ; i++){
+    createMusicEl(i)
+  }
+}
+
+SetMusicEl()
+const musicItemsAll = document.querySelectorAll(".musicPlyerAppPhone .showMusics .musicItems");
+
+
+let ifMusicPlayed = false
+
+musicPlay = (num) =>{
+  musicClickedId = musicPlayerJson[num].imgId
+  musicClickedIcone = musicPlayerJson[num].musicIcone
+  audioMusic.src = `img/musicPlayer/musics/${musicClickedId}`
+  lastMusicImg.style.backgroundImage = `url(../img/musicPlayer/musicImg/${musicClickedIcone})`
+  audioMusic.play()
+  showBottomMusic.classList.add('played')
+  ifMusicPlayed = true
+}
+
+musicPause = () =>{
+  audioMusic.pause()
+  showBottomMusic.classList.remove('played')
+}
+
+let numSave = -1
+
+musicItemsClickFunction = (num) =>{
+  if(numSave == num){
+    musicPause()
+    numSave = -1
+    return
+  }
+  numSave = num
+  musicPlay(num)
+}
+
+musicItemsAll.forEach((el , num) => {
+  el.addEventListener('click', ()=>{
+    musicItemsClickFunction(num)
+  })
+})
+
 // gallery
 
 for (let i = 0; i < galleryImg.length; i++) {

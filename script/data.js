@@ -77,9 +77,7 @@ const cameraAndLikeImg = document.querySelectorAll(".galleryAppPhone .mainGal .c
 const musicPlyerAppPhone = document.querySelector(".musicPlyerAppPhone");
 const mainMusic = document.querySelector(".musicPlyerAppPhone .mainMusic");
 const mainMusicItems = document.querySelectorAll(".musicPlyerAppPhone .mainMusic > div");
-const showMusics = document.querySelector(".musicPlyerAppPhone .showMusics");
 const backMisucBtn = document.querySelector(".musicPlyerAppPhone .top .backMisucBtn");
-
 const rotatRemoveBtn = document.querySelector(".rotatRemoveBtn");
 
 const galleryImg = [
@@ -102,3 +100,18 @@ const galleryImg = [
   { id: 17, address: "img/gallery/17.jpg" },
   { id: 18, address: "img/gallery/18.jpg" },
 ];
+
+const showMusics = document.querySelector(".musicPlyerAppPhone .showMusics");
+const showBottomMusic = document.querySelector(".musicPlyerAppPhone .showBottomMusic");
+const lastMusicImg = document.querySelector(".musicPlyerAppPhone .showBottomMusic .container .lastMusicImg");
+const audioMusic = document.querySelector(".musicPlyerAppPhone .showMusics .audioMusic");
+
+const musicPlayerJson = [
+  { id: 0, musicIcone: "biGharar.jpg", imgId: "Arman Garshasbi - Bi Gharar.mp3", nameM : "Bi Gharar", singerN: "Arman Garshasbi"},
+  { id: 1, musicIcone: "eshgh-ke-dar-mizane.jpg" , imgId: "Hayedeh - Shahre Ashoob (320).mp3", nameM : "eshgh ke dar mizane", singerN: "Hayedeh"},
+  { id: 2, musicIcone: "hamGonah.jpg", imgId: "Alireza-Ghorbani-Ham-Gonah-320.mp3", nameM : "Ham Gonah", singerN: "Alireza Ghorbani"},
+  { id: 3, musicIcone: "harfeTaze.jpg", imgId: "Harfe Tazeh.mp3", nameM : "Harfe Tazeh", singerN: "Hayedeh ft Mahasti"},
+  { id: 4, musicIcone: "kojaee.jpg", imgId: "Shahin Najafi - Kojaei (Acoustic Version).mp3", nameM : "Kojaei", singerN: "Shahin Najafi"},
+  { id: 5, musicIcone: "napors.jpg", imgId: "Nalepale - Napors - Sadegh.mp3", nameM : "Napors", singerN: "Sadegh"},
+  { id: 6, musicIcone: "neverLoveAgain.jpg", imgId: "Never Love Again - Eminem.mp3", nameM : "Never Love Again", singerN: "Eminem"}
+]
