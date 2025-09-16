@@ -67,44 +67,38 @@ const callAppPhone = document.querySelector(".callAppPhone");
 const showNumberCall = document.querySelector(".showNumberCall");
 
 const galleryAppPhone = document.querySelector(".galleryAppPhone");
-const imageContainer = document.querySelector(
-  ".galleryAppPhone .mainGal .imageContainer"
-);
-const galContainer = document.querySelector(
-  ".galleryAppPhone .mainGal .imageContainer .galContainer"
-);
-const galTextH3 = document.querySelector(
-  ".galleryAppPhone .mainGal .imageContainer .top .text h3"
-);
-const galTextspan = document.querySelector(
-  ".galleryAppPhone .mainGal .imageContainer .top .text span"
-);
-const galBackBtn = document.querySelector(
-  ".galleryAppPhone .mainGal .imageContainer .top .back"
-);
-const cameraAndLikeImg = document.querySelectorAll(
-  ".galleryAppPhone .mainGal .cameraAndLikeImg"
-);
+const imageContainer = document.querySelector(".galleryAppPhone .mainGal .imageContainer");
+const galContainer = document.querySelector(".galleryAppPhone .mainGal .imageContainer .galContainer");
+const galTextH3 = document.querySelector(".galleryAppPhone .mainGal .imageContainer .top .text h3");
+const galTextspan = document.querySelector(".galleryAppPhone .mainGal .imageContainer .top .text span");
+const galBackBtn = document.querySelector(".galleryAppPhone .mainGal .imageContainer .top .back");
+const cameraAndLikeImg = document.querySelectorAll(".galleryAppPhone .mainGal .cameraAndLikeImg");
+
+const musicPlyerAppPhone = document.querySelector(".musicPlyerAppPhone");
+const mainMusic = document.querySelector(".musicPlyerAppPhone .mainMusic");
+const mainMusicItems = document.querySelectorAll(".musicPlyerAppPhone .mainMusic > div");
+const showMusics = document.querySelector(".musicPlyerAppPhone .showMusics");
+const backMisucBtn = document.querySelector(".musicPlyerAppPhone .top .backMisucBtn");
 
 const rotatRemoveBtn = document.querySelector(".rotatRemoveBtn");
 
 const galleryImg = [
-  { id: 1, address: "img/gallery/01.jpg", like: false },
-  { id: 2, address: "img/gallery/02.JPEG", like: true },
-  { id: 3, address: "img/gallery/03.jpg", like: true },
-  { id: 4, address: "img/gallery/04.jpg", like: false },
-  { id: 5, address: "img/gallery/05.JPEG", like: false },
-  { id: 6, address: "img/gallery/06.jpg", like: false },
-  { id: 7, address: "img/gallery/07.jpg", like: true },
-  { id: 8, address: "img/gallery/08.jpg", like: false },
-  { id: 9, address: "img/gallery/09.jpg", like: false },
-  { id: 10, address: "img/gallery/10.jpg", like: false },
-  { id: 11, address: "img/gallery/11.jpg", like: true },
-  { id: 12, address: "img/gallery/12.jpg", like: true },
-  { id: 13, address: "img/gallery/13.jpg", like: false },
-  { id: 14, address: "img/gallery/14.jpg", like: false },
-  { id: 15, address: "img/gallery/15.jpg", like: true },
-  { id: 16, address: "img/gallery/16.jpg", like: false },
-  { id: 17, address: "img/gallery/17.jpg", like: true },
-  { id: 18, address: "img/gallery/18.jpg", like: false },
+  { id: 1, address: "img/gallery/01.jpg" },
+  { id: 2, address: "img/gallery/02.JPEG" },
+  { id: 3, address: "img/gallery/03.jpg" },
+  { id: 4, address: "img/gallery/04.jpg" },
+  { id: 5, address: "img/gallery/05.JPEG" },
+  { id: 6, address: "img/gallery/06.jpg" },
+  { id: 7, address: "img/gallery/07.jpg" },
+  { id: 8, address: "img/gallery/08.jpg" },
+  { id: 9, address: "img/gallery/09.jpg" },
+  { id: 10, address: "img/gallery/10.jpg" },
+  { id: 11, address: "img/gallery/11.jpg" },
+  { id: 12, address: "img/gallery/12.jpg" },
+  { id: 13, address: "img/gallery/13.jpg" },
+  { id: 14, address: "img/gallery/14.jpg" },
+  { id: 15, address: "img/gallery/15.jpg" },
+  { id: 16, address: "img/gallery/16.jpg" },
+  { id: 17, address: "img/gallery/17.jpg" },
+  { id: 18, address: "img/gallery/18.jpg" },
 ];

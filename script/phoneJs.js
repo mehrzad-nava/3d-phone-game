@@ -1,3 +1,21 @@
+// display change
+
+DisplayElemnt = (elemntName, display) => {
+  elemntName.style.display = display;
+};
+
+// music player
+
+mainMusicItems.forEach((el) => {
+  el.addEventListener("click", () => {
+    musicPlyerAppPhone.classList.add("inMusicShow");
+  });
+});
+
+backMisucBtn.addEventListener("click", () => {
+  musicPlyerAppPhone.classList.remove("inMusicShow");
+});
+
 // gallery
 
 for (let i = 0; i < galleryImg.length; i++) {
@@ -103,15 +121,23 @@ backSearchSmsBtn.addEventListener("click", () => {
 appOpeningAndClose = (el, contain, appName, display) => {
   if (el.classList.contains(`${contain}`)) {
     appName.style.display = `${display}`;
-    appName.style.animation = "openApp 0.2s linear";
+    appName.style.animation = "openApp 0.1s linear";
     setTimeout(() => {
       appName.style.animation = "none";
     }, 200);
+    if (contain == "musicPlayer") {
+      topNav.style.filter = "invert()";
+      homeIndicator.style.filter = "invert()";
+    }
     homeIndicator.onclick = () => {
       appName.style.animation = "openApp 0.2s linear reverse";
       setTimeout(() => {
         appName.style.display = "none";
       }, 100);
+      if (contain == "musicPlayer") {
+        topNav.style.filter = "none";
+        homeIndicator.style.filter = "none";
+      }
     };
   }
 };
@@ -122,6 +148,7 @@ appIcone.forEach((el) => {
     appOpeningAndClose(el, "camera", cameraAppPhone, "block");
     appOpeningAndClose(el, "call", callAppPhone, "flex");
     appOpeningAndClose(el, "gallery", galleryAppPhone, "block");
+    appOpeningAndClose(el, "musicPlayer", musicPlyerAppPhone, "block");
   });
 });
 
@@ -170,7 +197,7 @@ rangeNav.forEach((el, elNum) => {
     if (mouseDownRange) {
       widthRange =
         (rangeNavPercentage[elNum].offsetWidth / el.offsetWidth) * 100;
-      moveRange = (e.clientX - startRagne) * 0.02;
+      moveRange = (e.clientX - startRagne) * 0.08;
       widthRange = widthRange + moveRange;
 
       if (widthRange > 0 && widthRange < 100) {
@@ -195,12 +222,6 @@ rangeNav.forEach((el) => {
     mouseDownRange = false;
   });
 });
-
-// display change
-
-DisplayElemnt = (elemntName, display) => {
-  elemntName.style.display = display;
-};
 
 // lock screen clock time
 

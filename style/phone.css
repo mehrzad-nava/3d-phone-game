@@ -122,6 +122,11 @@
   background: url(../img/appIcons/sms.png) #111 no-repeat 50% / 70%;
 }
 
+.appIcone.musicPlayer {
+  background: url(../img/appIcons/musicPLayer2.png) #fff no-repeat 50% / 135%
+    135%;
+}
+
 /* ---------- Lock Screen ---------- */
 
 .lockScreen {
@@ -175,8 +180,17 @@
   flex-flow: row wrap;
   justify-content: center;
   align-content: flex-end;
+  gap: 5px;
   position: relative;
   /* display: none; */
+}
+
+.homePageTop {
+  width: 93%;
+  height: 83%;
+  display: flex;
+  flex-wrap: wrap;
+  box-sizing: border-box;
 }
 
 .homePageBottom {
@@ -228,7 +242,7 @@
   flex-flow: row wrap;
   align-content: flex-start;
   backdrop-filter: blur(15px);
-  background-color: rgba(4, 4, 4, 0.2);
+  background-color: rgba(5, 5, 5, 0.2);
 }
 
 .navMenuTop .topNav {
@@ -430,6 +444,166 @@
   display: none;
   /* animation: openApp 0.5s reverse ; */
 }
+
+/* ---------- MUSIC PLAYER   ---------- */
+
+.musicPlyerAppPhone {
+  background-color: #ebebeb;
+  display: block;
+}
+
+.musicPlyerAppPhone.inMusicShow .mainMusic {
+  display: none;
+}
+
+.musicPlyerAppPhone.inMusicShow .showMusics {
+  display: block;
+}
+
+.musicPlyerAppPhone.inMusicShow .top .backMisucBtn {
+  display: block;
+}
+
+.musicPlyerAppPhone .top {
+  width: 100%;
+  height: 30px;
+  line-height: 35px;
+  text-indent: 5px;
+  font-weight: 600;
+  border-bottom: 1px solid #aaa;
+  display: flex;
+  align-items: center;
+}
+
+.musicPlyerAppPhone .top .backMisucBtn {
+  width: 25px;
+  height: 25px;
+  cursor: pointer;
+  border-radius: 10px;
+  margin: 0 5px;
+  background: url(../img/appIcons/leftMenu.png) #ccc no-repeat 50% / 50%;
+  display: none;
+}
+
+.musicPlyerAppPhone .mainMusic,
+.musicPlyerAppPhone .showMusics {
+  width: 97%;
+  height: 92%;
+  margin: auto;
+  padding-top: 10px;
+}
+
+.musicPlyerAppPhone .mainMusic {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  width: 97%;
+  height: 92%;
+  margin: auto;
+  padding-top: 10px;
+  display: none;
+}
+
+.musicPlyerAppPhone .mainMusic > div {
+  width: 120px;
+  height: 120px;
+  border-radius: 20px;
+  cursor: pointer;
+  background: #555;
+}
+
+.musicPlyerAppPhone .mainMusic > div > span {
+  margin: auto;
+  display: block;
+  width: fit-content;
+  position: relative;
+  top: 120px;
+}
+
+.musicPlyerAppPhone .showMusics {
+  /* display: none; */
+  border: 0 solid red;
+}
+
+.musicPlyerAppPhone .showMusics .musicItems {
+  width: 100%;
+  height: 45px;
+  border-bottom: 1px solid #ccc;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.musicPlyerAppPhone .showMusics .musicItems:last-child {
+  border: 0 none;
+}
+.musicPlyerAppPhone .showMusics .musicItems .musicImage {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.musicPlyerAppPhone .showMusics .musicItems .musicImage > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.musicPlyerAppPhone .showMusics .musicItems .musicName {
+  font-size: 14px;
+}
+
+.musicPlyerAppPhone .showMusics .musicItems .singerName {
+  font-size: 11px;
+  color: #333;
+  margin-top: 3px;
+}
+
+.musicPlyerAppPhone .showBottomMusic{
+  width: 100%;
+  height: 70px;
+  background-color: #fff;
+  box-shadow: 0 0 10px #fff;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  border-radius: 20px 20px 0 0;
+  overflow: hidden;
+}
+
+.musicPlyerAppPhone .showBottomMusic .container{
+  width: 95%;
+  height: 50px;
+  margin:10px auto;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+
+}
+
+.musicPlyerAppPhone .showBottomMusic .container .lastMusicImg{
+  width: 50px;
+  height: 50px;
+  border-radius: 100px;
+  background: #000;
+}
+
+.musicPlyerAppPhone .showBottomMusic .container .controlMusicContainer{
+  width: 150px;
+  height: 30px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.musicPlyerAppPhone .container .controlMusicContainer .musicSetBtn{
+ width: 30px;
+ height: 30px;
+ border: 1px solid red;
+ cursor: pointer;
+}
+
 
 /* ---------- GALLERY ---------- */
 
