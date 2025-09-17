@@ -573,33 +573,27 @@
   overflow: hidden;
 }
 
-.musicPlyerAppPhone .showBottomMusic .container{
-  width: 95%;
-  height: 50px;
-  margin:10px auto;
-  display: flex;
-  align-items: center;
-  gap: 40px;
-
-}
-
 .musicPlyerAppPhone .showBottomMusic .container .lastMusicImg{
   width: 50px;
   height: 50px;
   border-radius: 100px;
   background: url(../img/musicPlayer/musicImg/biGharar.jpg) no-repeat 50% / cover;
+  position: absolute;
+  top: 10px;
+  left: 8px;
 }
 
 .musicPlyerAppPhone .showBottomMusic .container .controlMusicContainer{
   width: 150px;
-  height: 30px;
+  height: 50px;
+  margin:10px auto 0;
   display: flex;
   justify-content: space-between;
 }
 
 .musicPlyerAppPhone .container .controlMusicContainer .musicSetBtn{
  width: 30px;
- height: 30px;
+ height: 100%;
  cursor: pointer;
  background: no-repeat 50% / 80%;
 }
@@ -620,6 +614,24 @@
   background-image: url(../img/appIcons/pauseBtn.png);
 }
 
+.musicPlyerAppPhone .showBottomMusic.activeMode{
+  height: 91%;
+  border-radius: 0;
+}
+
+.musicPlyerAppPhone .showBottomMusic.activeMode .container{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.musicPlyerAppPhone .showBottomMusic.activeMode .container .lastMusicImg{
+  width: 250px;
+  height: 250px;
+  border-radius: 5px;
+  position: static;
+  margin-top: 70px;
+}
 /* ---------- GALLERY ---------- */
 
 .galleryAppPhone > div {

@@ -103,8 +103,11 @@ const galleryImg = [
 
 const showMusics = document.querySelector(".musicPlyerAppPhone .showMusics");
 const showBottomMusic = document.querySelector(".musicPlyerAppPhone .showBottomMusic");
-const lastMusicImg = document.querySelector(".musicPlyerAppPhone .showBottomMusic .container .lastMusicImg");
+const lastMusicImg = document.querySelector(".musicPlyerAppPhone .showBottomMusic .lastMusicImg");
 const audioMusic = document.querySelector(".musicPlyerAppPhone .showMusics .audioMusic");
+const playAndPuseBtn = document.querySelector(".musicPlyerAppPhone .container .controlMusicContainer .playAndPuseBtn");
+const afterMusicBtn = document.querySelector(".musicPlyerAppPhone .container .controlMusicContainer .afterMusicBtn");
+const beforeMusicBtn = document.querySelector(".musicPlyerAppPhone .container .controlMusicContainer .beforeMusicBtn");
 
 const musicPlayerJson = [
   { id: 0, musicIcone: "biGharar.jpg", imgId: "Arman Garshasbi - Bi Gharar.mp3", nameM : "Bi Gharar", singerN: "Arman Garshasbi"},

@@ -69,11 +69,14 @@ musicPlay = (num) =>{
 musicPause = () =>{
   audioMusic.pause()
   showBottomMusic.classList.remove('played')
+  ifMusicPlayed = false
 }
 
 let numSave = -1
+let lastMusicNum = 0
 
 musicItemsClickFunction = (num) =>{
+  lastMusicNum = num
   if(numSave == num){
     musicPause()
     numSave = -1
@@ -87,6 +90,32 @@ musicItemsAll.forEach((el , num) => {
   el.addEventListener('click', ()=>{
     musicItemsClickFunction(num)
   })
+})
+
+playAndPaues = (lastNum) =>{
+  if(!ifMusicPlayed) musicPlay(lastNum)
+    else{
+      musicPause()
+      numSave = -1
+    }
+}
+
+
+playAndPuseBtn.addEventListener('click' , ()=>{
+  playAndPaues(lastMusicNum)
+})
+
+beforAndAfterBtn = (stepNum) =>{
+  lastMusicNum = lastMusicNum + (stepNum)
+  musicPlay(lastMusicNum)
+}
+
+afterMusicBtn.addEventListener('click' , ()=>{
+  beforAndAfterBtn(1)
+})
+
+beforeMusicBtn.addEventListener('click' , ()=>{
+  beforAndAfterBtn(-1)
 })
 
 // gallery
