@@ -1,39 +1,35 @@
-# 3D Phone Game — Interactive Pure CSS 3D Walkthrough
+# 3D Phone Game — Pure CSS 3D Walkthrough & Phone Simulator
 
-An interactive first-person **3D scene walkthrough and device showcase** built from scratch in **2025** using only **vanilla HTML5, CSS3 3D transforms, and JavaScript**—with **zero frameworks, zero WebGL, and zero 3D libraries**.
+An interactive, first-person **3D web experience** built purely with **HTML, CSS 3D Transforms, and Vanilla JavaScript**—without any 3D engines or external libraries. Start outside in a 3D yard, walk up to the house or garage, step inside, and inspect an interactive **3D smartphone (Galaxy S21-inspired)** with working mini-apps, or explore a **3D car** inside the garage.
 
-Starting outside in a 3D yard, you walk up to a house, choose between entering the room or the garage, and interact with a **rotatable 3D smartphone** (complete with a simulated OS and 5 working mini-apps) as well as a **3D CSS-built car** inside the garage.
+> A solo creative frontend project originally built around **2025** as an experiment in pushing pure CSS `preserve-3d` scenes, interactive UI mechanics, and vanilla DOM engineering.
 
 ---
 
-## Experience & Scenes
+## Interactive World & Scenes
 
-The project dynamically switches scenes and stylesheets (`style/yard.css`, `style/room.css`, `style/phone.css`, `style/garage.css`, `style/car3D.css`) while building every environment out of positioned DOM planes using `perspective` and `transform-style: preserve-3d`.
+### 1. 3D Yard (`style/yard.css`)
+* Start outside facing the house and garage in a perspective-projected 3D yard.
+* Hold **`W`** to walk forward with a simulated step-bobbing camera animation.
+* Once you approach the entrance, both the **House Door** and **Garage Door** unlock for interaction.
 
-### 1. 3D Yard (Starting Scene)
-* Hold **`W`** to walk forward down the yard (`translateZ` movement paired with a walking head-bob keyframe animation).
-* Reaching the front unlocks two interactive doors:
-  * **House Door** → Enter the **3D Room**.
-  * **Garage Door** → Enter the **3D Garage**.
+### 2. 3D Room (`style/room.css`)
+* Enter through the house door into a 3D room constructed from CSS walls, floor, ceiling, and a table holding a smartphone.
+* Hold **`W`** to walk up to the table, then click to pick up and inspect the 3D phone.
 
-### 2. 3D Room → 3D Smartphone Showcase
-* Inside the room, hold **`W`** to walk up to the table, then click to inspect the phone up close.
-* **360° 3D Inspection:** Click and drag outside the phone to orbit all 6 faces of the device (`rotateX` / `rotateY`), and use the floating **Reset Rotation** button to smoothly snap back to the front view.
+### 3. 3D Smartphone Simulator (`style/phone.css`)
+* **360° 3D Rotation:** A 6-sided 3D smartphone body you can freely orbit by clicking and dragging outside the screen, complete with a smooth **Reset Rotation** button.
+* **Lock Screen & Unlock:** Real-time clock (click the clock to toggle `HH:MM:SS` seconds view) and an animated **fingerprint unlock** transition to the home screen.
+* **Quick Settings / Control Center:** Click the top status bar to expand Wi-Fi, Bluetooth, Flashlight, Airplane Mode, Dark Mode, and Silent toggles, plus interactive draggable **Brightness** (applies live screen brightness filtering) and **Volume** sliders.
+* **5 Built-in Interactive Mini-Apps:**
+  * **Music Player:** Built-in audio playlist with album art, play/pause, and next/previous track controls powered by HTML5 `<audio>`.
+  * **Gallery:** Album view (`Camera` and `Like`) with an 18-photo gallery grid.
+  * **Camera:** Live webcam preview via the browser's `navigator.mediaDevices.getUserMedia` API with `PHOTO` / `VIDEO` / `MORE` mode switcher.
+  * **Dialer (Call):** Interactive numeric keypad (`0–9`, `*`, `#`) with backspace (`C`) and clear (`AC`).
+  * **Messages (SMS):** Scrollable message list with a collapsible scroll header and expandable search bar.
 
-### 3. Simulated Smartphone OS (`phone-s21`)
-The front face of the 3D phone hosts an interactive mobile interface:
-* **Lock Screen:** Live clock (click to toggle `HH:MM:SS`) with an animated **fingerprint unlock** transition to the home screen.
-* **Control Center & Status Bar:** Tap the top status bar to expand quick toggles (Wi-Fi, Bluetooth, Screenshot, Mobile Data, Flashlight, Airplane Mode, Dark Mode, Silent) and a **draggable Brightness slider** that adjusts screen brightness in real time.
-* **5 Interactive Mini-Apps:**
-  * **Music Player:** Multi-track playlist with cover art, HTML5 `<audio>` playback, play/pause, next/previous track controls, and a bottom mini-player.
-  * **Live Camera:** Real webcam preview via `navigator.mediaDevices.getUserMedia` with `PHOTO` / `VIDEO` / `MORE` mode switcher.
-  * **Gallery:** Album navigation (`Camera` & `Like`) displaying an 18-image grid.
-  * **Phone Dialer:** Functional numeric keypad (`0–9`, `*`, `#`), single-digit delete (`C`), and clear-all (`AC`).
-  * **Messages (SMS):** Scrollable inbox with a collapsing header animation and expandable search bar.
-
-### 4. 3D Garage → 3D Car Showcase
-* Enter the garage from the yard and click the parked car to launch the **3D Car Viewer**.
-* Constructed entirely out of CSS 3D boxes and panels (body, hood, trunk, roof, tinted windows, headlights, taillights, bumpers, wheels, and undercarriage) with full **mouse-drag 3D rotation** and **Reset Rotation** support.
+### 4. 3D Garage & 3D Car Showcase (`style/garage.css`, `style/car3D.css`)
+* Enter the garage from the yard and click the parked car to open a dedicated **3D CSS car model** (headlights, taillights, bumpers, wheels, windows, hood, and roof) that can also be rotated in 3D space with drag-to-orbit and reset controls.
 
 ---
 
@@ -41,13 +37,22 @@ The front face of the 3D phone hosts an interactive mobile interface:
 
 | Action | Control |
 | :--- | :--- |
-| **Walk forward** (Yard & Room) | Hold `W` |
-| **Enter House / Garage** (after walking up) | Click the House Door or Garage Door |
-| **Inspect Phone / Car** | Click once you reach the table (Room) or click the car (Garage) |
-| **Rotate 3D Phone or 3D Car** | Click and drag anywhere outside the object |
-| **Reset 3D Angle** | Click the **Reset Rotation** button (slides in on the left) |
+| **Walk forward (Yard & Room)** | Hold `W` |
+| **Enter House / Garage / Inspect Phone or Car** | Click the door, room table, or parked car |
+| **Rotate 3D Phone or 3D Car** | Click & drag outside the phone screen / on the car view |
+| **Reset 3D Angle** | Click **Reset Rotation** |
 | **Unlock Phone** | Click the fingerprint icon on the lock screen |
-| **Close Open App** | Click the bottom home indicator bar |
+| **Toggle Seconds on Lock Clock** | Click the lock screen clock |
+| **Open Quick Settings** | Click the top status bar inside the phone |
+| **Return to Home Screen** | Click the bottom home indicator bar |
+
+---
+
+## Technical Highlights
+
+* **Zero Dependencies:** Built entirely with semantic HTML5, pure CSS3 (`perspective`, `transform-style: preserve-3d`, `backface-visibility`, keyframe animations), and Vanilla JavaScript.
+* **Dynamic Scene Stylesheet Switching:** Dynamically swaps scene-specific stylesheets (`yard.css`, `room.css`, `garage.css`, `car3D.css`, `phone.css`) as the user transitions between environments.
+* **Browser Web APIs:** Integrates HTML5 Audio playback and WebRTC `getUserMedia` camera streaming directly inside the simulated phone UI.
 
 ---
 
@@ -55,36 +60,35 @@ The front face of the 3D phone hosts an interactive mobile interface:
 
 ```text
 3d-phone-game/
-├── room.htm               # Main entry point containing all 3D stages & phone OS markup
+├── room.htm                # Main entry point containing all 3D stages & phone UI markup
 ├── script/
-│   ├── data.js            # DOM references, gallery manifest, and music tracklist data
-│   └── phoneJs.js         # Walking navigation, 3D orbit controls, OS logic & mini-apps
+│   ├── data.js             # DOM references, gallery catalog & music playlist metadata
+│   └── phoneJs.js          # Walkthrough movement, 3D drag rotation & phone OS logic
 ├── style/
-│   ├── all.css            # Global styles, stage visibility, walk & app-open keyframes
-│   ├── yard.css           # 3D outdoor yard geometry & door states
-│   ├── room.css           # 3D indoor room & table perspective
-│   ├── phone.css          # 6-sided 3D smartphone, lock screen, control center & app UIs
-│   ├── garage.css         # 3D garage interior
-│   └── car3D.css          # Pure CSS 3D car model geometry
-└── img/                   # Textures, icons, wallpapers, gallery photos & MP3 audio assets
+│   ├── all.css             # Global resets, scene toggles & shared keyframe animations
+│   ├── yard.css            # 3D exterior yard scene
+│   ├── room.css            # 3D interior room & table scene
+│   ├── phone.css           # 3D smartphone chassis, lock screen, control center & apps
+│   ├── garage.css          # 3D garage interior scene
+│   └── car3D.css           # 3D CSS car model & showcase view
+└── img/                    # Textures, wallpapers, app icons, gallery photos & audio tracks
 ```
 
 ---
 
-## Running Locally
+## Getting Started
 
-No build tools or package installation are required.
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/mehrzad-nava/3d-phone-game.git
+   cd 3d-phone-game
+   ```
 
-```bash
-git clone https://github.com/mehrzad-nava/3d-phone-game.git
-cd 3d-phone-game
-```
-
-* **Recommended (for Camera & Audio support):** Open the folder in VS Code and launch `room.htm` with **Live Server** (or run any local HTTP server such as `npx serve .` and open `/room.htm`). Browser webcam access (`getUserMedia`) requires a `localhost` or `HTTPS` origin.
-* **Quick preview:** Open `room.htm` directly in a desktop browser (Chrome or Edge recommended).
+2. **Run locally:**
+   * Open `room.htm` using a local static server (recommended—for example, **VS Code Live Server** or `npx serve .`) so audio tracks and browser webcam permissions (`getUserMedia`) work properly.
 
 ---
 
-## About
+## Author
 
-Created in **2025** as a solo personal creative coding project by **[Mehrzad Navaeyan](https://github.com/mehrzad-nava)** to push the boundaries of pure CSS 3D transforms and vanilla JavaScript DOM interaction.
+Built by **[Mehrzad Navaeyan](https://github.com/mehrzad-nava)** (circa 2025).
