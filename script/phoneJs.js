@@ -369,63 +369,63 @@ fingerprintLockScreen.addEventListener("click", () => {
 
 // 3D rotat
 
-// let musePageY;
-// let musePageX;
-// let sensitviti = 0.01;
-// let mousedown = false;
-// let rotatY = 0;
-// let rotatX = 0;
+let musePageY;
+let musePageX;
+let sensitviti = 0.01;
+let mousedown = false;
+let rotatY = 0;
+let rotatX = 0;
 
-// document.addEventListener("mousedown", (e) => {
-//   if (!e.target.closest(".allSideOfPhone")) {
-//     if (!stage3DPhone.classList.contains("not-active")
-//     || !carview.classList.contains("not-active")){mousedown = true;}
-//     musePageY = e.clientY;
-//     musePageX = e.clientX;
-//   }
-// });
+document.addEventListener("mousedown", (e) => {
+  if (!e.target.closest(".allSideOfPhone")) {
+    if (!stage3DPhone.classList.contains("not-active")
+    || !carview.classList.contains("not-active")){mousedown = true;}
+    musePageY = e.clientY;
+    musePageX = e.clientX;
+  }
+});
 
-// document.addEventListener("mouseup", (e) => {
-//   mousedown = false;
-// });
+document.addEventListener("mouseup", (e) => {
+  mousedown = false;
+});
 
-// document.addEventListener("mousemove", (e) => {
-//   if (mousedown == true) {
-//     setTimeout(() => {
-//       rotatRemoveBtn.style.left = "100px";
-//     }, 1000);
+document.addEventListener("mousemove", (e) => {
+  if (mousedown == true) {
+    setTimeout(() => {
+      rotatRemoveBtn.style.left = "100px";
+    }, 1000);
 
-//     deltaX = e.clientX - musePageX;
-//     deltaY = e.clientY - musePageY;
+    deltaX = e.clientX - musePageX;
+    deltaY = e.clientY - musePageY;
 
-//     rotatY += deltaX * sensitviti;
-//     rotatX -= deltaY * sensitviti;
+    rotatY += deltaX * sensitviti;
+    rotatX -= deltaY * sensitviti;
 
-//     if(!stage3DPhone.classList.contains("not-active")){
-//       allSideOfPhone.style.transform = `rotateY(${rotatY}deg) rotateX(${rotatX}deg)`;
-//     }
-//     if(!carview.classList.contains("not-active")){
-//       allSideCar.style.transform = `rotateY(${rotatY}deg) rotateX(${rotatX}deg)`;
-//     }
+    if(!stage3DPhone.classList.contains("not-active")){
+      allSideOfPhone.style.transform = `rotateY(${rotatY}deg) rotateX(${rotatX}deg)`;
+    }
+    if(!carview.classList.contains("not-active")){
+      allSideCar.style.transform = `rotateY(${rotatY}deg) rotateX(${rotatX}deg)`;
+    }
 
-//   }
-// });
+  }
+});
 
-// rotatRemoveBtn.addEventListener("click", () => {
-//   rotatY = 0;
-//   rotatX = 0;
-//   allSideOfPhone.style.transition = "0.8s";
-//   allSideOfPhone.style.transform = `rotateY(${rotatY}deg) rotateX(${rotatX}deg)`;
-//   allSideCar.style.transition = " 0.8s";
-//   allSideCar.style.transform = `rotateY(${rotatY}deg) rotateX(${rotatX}deg)`;
-//   setTimeout(() => {
-//     allSideOfPhone.style.transition = "none";
-//     allSideCar.style.transition = "none";
-//   }, 800);
-//   setTimeout(() => {
-//     rotatRemoveBtn.style.left = "-200px";
-//   }, 800);
-// });
+rotatRemoveBtn.addEventListener("click", () => {
+  rotatY = 0;
+  rotatX = 0;
+  allSideOfPhone.style.transition = "0.8s";
+  allSideOfPhone.style.transform = `rotateY(${rotatY}deg) rotateX(${rotatX}deg)`;
+  allSideCar.style.transition = " 0.8s";
+  allSideCar.style.transform = `rotateY(${rotatY}deg) rotateX(${rotatX}deg)`;
+  setTimeout(() => {
+    allSideOfPhone.style.transition = "none";
+    allSideCar.style.transition = "none";
+  }, 800);
+  setTimeout(() => {
+    rotatRemoveBtn.style.left = "-200px";
+  }, 800);
+});
 
 // camera move with W key || walk
 
@@ -440,7 +440,7 @@ let openDoor = false;
 stopWalking = () => {
   allSideRoom.style.animation = "none";
   yardAllSide.style.animation = "none";
-  audioWalk2.pause();
+  // audioWalk2.pause();
   clearInterval(walkInterval);
 };
 
@@ -466,7 +466,7 @@ walkInRoom = () => {
     walkInterval = setInterval(() => {
       translateZRoom += walkStep;
       allSideRoom.style.transform = `translateZ(${translateZRoom}px)`;
-      audioWalk2.play();
+      // audioWalk2.play();
       if (
         !stage3Droom.classList.contains("not-active") &&
         translateZRoom >= 470
@@ -514,7 +514,8 @@ yardGarageDoor.addEventListener("click", () => {
   }
 });
 
-tablPhone.addEventListener("click", () => {
+allSideRoom.addEventListener("click", () => {
+  console.log("endWalk")
   if (endWalk == true) {
     stage3Droom.classList.add("not-active");
     stage3DPhone.classList.remove("not-active");

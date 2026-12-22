@@ -1,68 +1,61 @@
-
 /* ---------- 3D style Garage ---------- */
 
-
 .stage3Dgarage {
-    width: 800px;
-    height: 800px;
-    perspective: 500px;
-    transform-style: preserve-3d;
-    margin: auto;
-  }
-  
-  .allSideGarage {
-    width: 800px;
-    height: 800px;
-    margin: auto;
-    transform-style: preserve-3d;
-    transform: translateZ(170px);
-    display: flex;
-    justify-content: center;
-    /* align-items: end; */
-    transition: 0.7s;
+  width: 800px;
+  height: 800px;
+  perspective: 500px;
+  transform-style: preserve-3d;
+  margin: auto;
+}
+
+.allSideGarage {
+  width: 800px;
+  height: 800px;
+  margin: auto;
+  transform-style: preserve-3d;
+  transform: translateZ(170px);
+  display: flex;
+  justify-content: center;
   position: relative;
-  }
-  
-  
-  .allSideGarage > div {
-    width: 100%;
-    height: 100%;
-    position: absolute;
-    transform-origin: center;
-  }
-  
-  .allSideGarage > .carGarage{
-    position: absolute;
-    z-index: 10;
-    cursor: pointer;
-    width: 700px;
-    height: 700px;
-    /* transform: translateZ(-220px); */
-    background: url(../img/car1.png) no-repeat 50% 100% / 70%;
-  } 
-  
-  .allSideGarage > .frontGarage {
-    transform: rotateY(0) translateZ(400px);
-    background: url(../img/garageWall.png) 50% / 130% 185%;
-  }
-  .allSideGarage > .leftGarage {
-    transform: rotateY(90deg) translateZ(400px);
-    background: url(../img/garageWall.png) 50% / 130% 185%;
-  }
-  .allSideGarage > .backGarage {
-    transform: rotateY(180deg) translateZ(400px);
-    background: url(../img/garageWall.png) 50% / 130% 185%;
-  }
-  .allSideGarage > .rightGarage {
-    transform: rotateY(-90deg) translateZ(400px);
-    background: url(../img/garageWall.png) 50% / 130% 185%;
-  }
-  .allSideGarage > .topGarage {
-    transform: rotateX(90deg) translateZ(400px);
-    background: url(../img/wall4.jpeg) 50% / cover;
-  }
-  .allSideGarage > .bottomGarage {
-    transform: rotateX(-90deg) translateZ(400px);
-    background: url(../img/wall4.jpeg) 50% / cover;
-    background-size: cover;
-  }
+}
+
+.allSideGarage > div {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  transform-origin: center;
+}
+
+.allSideGarage > .carGarage {
+  z-index: 10;
+  cursor: pointer;
+  width: 700px;
+  height: 700px;
+  background: url(../img/car1.png) no-repeat 50% 100% / 70%;
+}
+
+.allSideGarage > .frontGarage {
+  transform: rotateY(0) translateZ(400px);
+  background: url(../img/garageWall.png) 50% / 130% 185%;
+}
+.allSideGarage > .leftGarage {
+  transform: rotateY(90deg) translateZ(400px);
+  background: url(../img/garageWall.png) 50% / 130% 185%;
+}
+.allSideGarage > .backGarage {
+  transform: rotateY(180deg) translateZ(400px);
+  background: url(../img/garageWall.png) 50% / 130% 185%;
+}
+.allSideGarage > .rightGarage {
+  transform: rotateY(-90deg) translateZ(400px);
+  background: url(../img/garageWall.png) 50% / 130% 185%;
+}
+.allSideGarage > .topGarage {
+  transform: rotateX(90deg) translateZ(400px);
+  background: url(../img/wall4.jpeg) 50% / cover;
+}
+.allSideGarage > .bottomGarage {
+  transform: rotateX(-90deg) translateZ(400px);
+  background: url(../img/wall4.jpeg) 50% / cover;
+  background-size: cover;
+}
